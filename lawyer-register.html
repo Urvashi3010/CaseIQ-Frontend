@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register as Lawyer | CaseIQ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 25%, #4a4a4a 50%, #6b6b6b 75%, #8b8b8b 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.08), transparent 50%),
+                  radial-gradient(circle at 70% 50%, rgba(255, 255, 255, 0.03), transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Header */
+    .header {
+      padding: 30px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-section img {
+      width: 40px;
+      height: 40px;
+      filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.3));
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .login-link {
+      color: #d4af37;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .login-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Container */
+    .main-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 80px);
+      padding: 40px 20px;
+    }
+
+    .register-wrapper {
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .form-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 16px;
+      padding: 50px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .form-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .form-header p {
+      color: #d0d0d0;
+      font-size: 14px;
+    }
+
+    /* Form Sections */
+    .form-section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #d4af37;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.3), transparent);
+      margin-bottom: 15px;
+    }
+
+    /* Form Groups */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-row.full {
+      grid-template-columns: 1fr;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .required {
+      color: #ff6b6b;
+      margin-left: 2px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 8px;
+      font-family: "Poppins", sans-serif;
+      font-size: 13px;
+      color: #ffffff;
+      transition: all 0.3s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #d4af37;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23d4af37' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 32px;
+      position: relative;
+      z-index: 10;
+    }
+
+    select option {
+      background-color: #2d2d2d;
+      color: #ffffff;
+      padding: 8px;
+    }
+
+    select option:hover {
+      background-color: #4a4a4a;
+      color: #d4af37;
+    }
+
+    select option:checked {
+      background: linear-gradient(#d4af37, #d4af37);
+      background-color: #d4af37;
+      color: #1a1a1a;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    /* Password Requirements */
+    .password-requirements {
+      margin-top: 10px;
+      padding: 12px;
+      background: rgba(212, 175, 55, 0.08);
+      border-radius: 6px;
+      border-left: 3px solid #d4af37;
+    }
+
+    .requirements-list {
+      list-style: none;
+      font-size: 12px;
+      color: #d0d0d0;
+    }
+
+    .requirements-list li {
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .requirements-list li.valid {
+      color: #4ade80;
+    }
+
+    .requirements-list li.invalid {
+      color: #ff6b6b;
+    }
+
+    .check-icon::before {
+      content: "✓";
+    }
+
+    .cross-icon::before {
+      content: "✗";
+    }
+
+    /* Checkbox */
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      cursor: pointer;
+      accent-color: #d4af37;
+    }
+
+    .checkbox-text {
+      font-size: 13px;
+      color: #d0d0d0;
+      line-height: 1.5;
+    }
+
+    .checkbox-text a {
+      color: #d4af37;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .checkbox-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* Subscription Plans */
+    .subscription-plans {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .plan-card {
+      padding: 20px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      position: relative;
+    }
+
+    .plan-card:hover {
+      border-color: #d4af37;
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .plan-card input[type="radio"] {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #d4af37;
+    }
+
+    .plan-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 8px;
+      margin-top: 8px;
+    }
+
+    .plan-price {
+      font-size: 28px;
+      font-weight: 700;
+      color: #d4af37;
+      margin-bottom: 5px;
+    }
+
+    .plan-duration {
+      font-size: 12px;
+      color: #999;
+      margin-bottom: 10px;
+    }
+
+    .plan-features {
+      font-size: 11px;
+      color: #d0d0d0;
+      line-height: 1.6;
+    }
+
+    /* Buttons */
+    .form-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d4af37, #caa32b);
+      color: #1a1a1a;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #d4af37;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: #d4af37;
+    }
+
+    /* Footer */
+    .register-footer {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .register-footer p {
+      font-size: 13px;
+      color: #999;
+    }
+
+    .register-footer a {
+      color: #d4af37;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .register-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .form-card {
+        padding: 30px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .form-buttons {
+        flex-direction: column;
+      }
+
+      .form-header h1 {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .form-card {
+        padding: 20px;
+      }
+
+      label {
+        font-size: 12px;
+      }
+
+      input,
+      select,
+      textarea {
+        font-size: 12px;
+        padding: 10px 12px;
+      }
+
+      .btn {
+        padding: 12px 16px;
+        font-size: 12px;
+      }
+    }
+
+    /* Custom Modal Styles */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, rgba(26, 26, 26, 0.95), rgba(45, 45, 45, 0.95));
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(-30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .modal-message {
+      font-size: 14px;
+      color: #d0d0d0;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .modal-btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .modal-btn-primary {
+      background: linear-gradient(135deg, #d4af37, #caa32b);
+      color: #1a1a1a;
+      flex: 1;
+    }
+
+    .modal-btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+    }
+
+    .modal-btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #d4af37;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      flex: 1;
+    }
+
+    .modal-btn-secondary:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: #d4af37;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <a href="../welcome.html" class="logo-section" style="text-decoration: none;">
+      <div class="logo-text">CaseIQ</div>
+    </a>
+    <a href="../login/lawyer-login.html" class="login-link">Already have an account? Sign In</a>
+  </header>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <div class="register-wrapper">
+      <div class="form-card">
+        <div class="form-header">
+          <h1>Register as a Lawyer</h1>
+          <p>Join CaseIQ and manage your cases with AI-powered insights</p>
+        </div>
+
+        <form id="lawyerRegisterForm" onsubmit="handleRegister(event)">
+          <!-- Personal Information Section -->
+          <div class="form-section">
+            <div class="section-title">👤 Personal Information</div>
+            <div class="section-divider"></div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name <span class="required">*</span></label>
+                <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name <span class="required">*</span></label>
+                <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required />
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label for="email">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" placeholder="your.email@law.com" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter 10-digit phone number" maxlength="10" pattern="[0-9]{10}" required />
+              </div>
+              <div class="form-group">
+                <label for="dob">Date of Birth <span class="required">*</span></label>
+                <input type="date" id="dob" name="dob" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- Professional Credentials -->
+          <div class="form-section">
+            <div class="section-title">⚖️ Professional Credentials</div>
+            <div class="section-divider"></div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label for="licenseNumber">Bar License Number <span class="required">*</span></label>
+                <input type="text" id="licenseNumber" name="licenseNumber" placeholder="Enter your bar license number" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="state">Bar Council State <span class="required">*</span></label>
+                <select id="state" name="state" required>
+                  <option value="">Select State</option>
+                  <option value="AP">Andhra Pradesh</option>
+                  <option value="AR">Arunachal Pradesh</option>
+                  <option value="AS">Assam</option>
+                  <option value="BR">Bihar</option>
+                  <option value="CG">Chhattisgarh</option>
+                  <option value="GA">Goa</option>
+                  <option value="GJ">Gujarat</option>
+                  <option value="HR">Haryana</option>
+                  <option value="HP">Himachal Pradesh</option>
+                  <option value="JH">Jharkhand</option>
+                  <option value="KA">Karnataka</option>
+                  <option value="KL">Kerala</option>
+                  <option value="MP">Madhya Pradesh</option>
+                  <option value="MH">Maharashtra</option>
+                  <option value="MN">Manipur</option>
+                  <option value="ML">Meghalaya</option>
+                  <option value="MZ">Mizoram</option>
+                  <option value="NL">Nagaland</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="experience">Years of Experience <span class="required">*</span></label>
+                <select id="experience" name="experience" required>
+                  <option value="">Select Years</option>
+                  <option value="1">0-2 years</option>
+                  <option value="3">2-5 years</option>
+                  <option value="7">5-10 years</option>
+                  <option value="12">10-15 years</option>
+                  <option value="15">15+ years</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label for="specialization">Practice Area / Specialization <span class="required">*</span></label>
+                <select id="specialization" name="specialization" required>
+                  <option value="">Select Practice Area</option>
+                  <option value="family">Family Law</option>
+                  <option value="criminal">Criminal Law</option>
+                  <option value="corporate">Corporate Law</option>
+                  <option value="intellectual">Intellectual Property</option>
+                  <option value="real-estate">Real Estate</option>
+                  <option value="labor">Labor & Employment</option>
+                  <option value="immigration">Immigration</option>
+                  <option value="bankruptcy">Bankruptcy</option>
+                  <option value="personal-injury">Personal Injury</option>
+                  <option value="tax">Tax Law</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label for="firm">Law Firm / Organization</label>
+                <input type="text" id="firm" name="firm" placeholder="Enter your law firm name (optional)" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Subscription Plan Selection -->
+          <div class="form-section">
+            <div class="section-title">💳 Choose Your Subscription Plan</div>
+            <div class="section-divider"></div>
+
+            <div class="subscription-plans">
+              <div class="plan-card">
+                <input type="radio" id="monthlyPlan" name="subscription" value="monthly" required checked />
+                <label for="monthlyPlan" style="cursor: pointer; display: block;">
+                  <div class="plan-name">📅 Monthly Plan</div>
+                  <div class="plan-price">₹49</div>
+                  <div class="plan-duration">Per Month</div>
+                  <div class="plan-features">
+                    ✓ Full Platform Access<br>
+                    ✓ 50 Case Updates<br>
+                    ✓ AI Predictions<br>
+                    ✓ Basic Support
+                  </div>
+                </label>
+              </div>
+
+              <div class="plan-card">
+                <input type="radio" id="yearlyPlan" name="subscription" value="yearly" required />
+                <label for="yearlyPlan" style="cursor: pointer; display: block;">
+                  <div class="plan-name">🎯 Yearly Plan</div>
+                  <div class="plan-price">₹499</div>
+                  <div class="plan-duration">Per Year</div>
+                  <div class="plan-features">
+                    ✓ Full Platform Access<br>
+                    ✓ Unlimited Case Updates<br>
+                    ✓ Advanced AI Predictions<br>
+                    ✓ Priority Support<br>
+                    <span style="color: #4ade80;">Save ₹89 per month!</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label for="paymentMethod">Payment Method <span class="required">*</span></label>
+                <select id="paymentMethod" name="paymentMethod" required>
+                  <option value="">Select Payment Method</option>
+                  <option value="credit-card">Credit Card</option>
+                  <option value="debit-card">Debit Card</option>
+                  <option value="upi">UPI / Digital Wallet</option>
+                  <option value="net-banking">Net Banking</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="paymentInfo" style="padding: 15px; background: rgba(212, 175, 55, 0.08); border-radius: 8px; border-left: 3px solid #d4af37; margin-bottom: 20px; display: none;">
+              <p style="font-size: 12px; color: #d0d0d0; margin-bottom: 8px;">
+                <strong>Payment Summary:</strong>
+              </p>
+              <p style="font-size: 14px; color: #d4af37; font-weight: 600;">
+                Plan: <span id="selectedPlan">Monthly - ₹49/month</span>
+              </p>
+              <p style="font-size: 12px; color: #999; margin-top: 8px;">
+                💳 Payment will be processed securely using Stripe. You will receive a confirmation email with your subscription details.
+              </p>
+            </div>
+          </div>
+
+          <!-- Security Section -->
+          <div class="form-section">
+            <div class="section-title">🔐 Security</div>
+            <div class="section-divider"></div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label for="password">Password <span class="required">*</span></label>
+                <input type="password" id="password" name="password" placeholder="Create a strong password" required oninput="checkPassword()" />
+                <div class="password-requirements">
+                  <ul class="requirements-list">
+                    <li id="req-length" class="invalid"><span class="cross-icon"></span> At least 8 characters</li>
+                    <li id="req-upper" class="invalid"><span class="cross-icon"></span> One uppercase letter</li>
+                    <li id="req-lower" class="invalid"><span class="cross-icon"></span> One lowercase letter</li>
+                    <li id="req-number" class="invalid"><span class="cross-icon"></span> One number</li>
+                    <li id="req-special" class="invalid"><span class="cross-icon"></span> One special character (@, #, $, etc.)</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row full">
+              <div class="form-group">
+                <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- Terms and Conditions -->
+          <div class="checkbox-group">
+            <input type="checkbox" id="terms" name="terms" required />
+            <label for="terms" class="checkbox-text">
+              I agree to CaseIQ's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+            </label>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="newsletter" name="newsletter" />
+            <label for="newsletter" class="checkbox-text">
+              I would like to receive updates and tips about CaseIQ features
+            </label>
+          </div>
+
+          <!-- Buttons -->
+          <div class="form-buttons">
+            <button type="submit" id="registerBtn" class="btn btn-primary">Create Account</button>
+            <button type="reset" class="btn btn-secondary">Clear</button>
+          </div>
+        </form>
+
+        <!-- Footer -->
+        <div class="register-footer">
+          <p>Already have an account? <a href="../login/lawyer-login.html">Sign in here</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Modal -->
+  <div id="customModal" class="modal-overlay">
+    <div class="modal-content">
+      <div class="modal-icon" id="modalIcon">✓</div>
+      <div class="modal-title" id="modalTitle">Success</div>
+      <div class="modal-message" id="modalMessage">Registration successful!</div>
+      <div class="modal-buttons" id="modalButtons">
+        <button class="modal-btn modal-btn-primary" onclick="closeModal()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="otpModal" class="modal-overlay">
+  <div class="modal-content">
+
+    <div class="modal-icon">📩</div>
+    <div class="modal-title">Verify OTP</div>
+
+    <input type="text" id="otpInput"
+    placeholder="Enter OTP"
+    style="width:100%;padding:12px;margin-bottom:15px;">
+
+    <div id="timerText">Resend in 30 sec</div>
+
+    <div class="modal-buttons">
+      <button class="modal-btn modal-btn-secondary"
+      onclick="closeOtpModal()">Cancel</button>
+
+      <button class="modal-btn modal-btn-primary"
+      onclick="verifyOtp()">Verify</button>
+    </div>
+
+    <button id="resendBtn"
+    style="display:none;margin-top:10px;"
+    onclick="resendOtp()">Resend OTP</button>
+
+  </div>
+</div>
+
+  <script>
+    // Custom Modal Functions
+    function showModal(icon, title, message, isError = false, redirectUrl = null) {
+      document.getElementById('modalIcon').textContent = icon;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      
+      const modal = document.getElementById('customModal');
+      modal.classList.add('active');
+      
+      if (redirectUrl) {
+        document.getElementById('modalButtons').innerHTML = `
+          <button class="modal-btn modal-btn-primary" onclick="window.location.href='${redirectUrl}'">OK</button>
+        `;
+      } else {
+        document.getElementById('modalButtons').innerHTML = `
+          <button class="modal-btn modal-btn-primary" onclick="closeModal()">OK</button>
+        `;
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.remove('active');
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('customModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+
+    // Subscription plan handling
+    document.querySelectorAll('input[name="subscription"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        updatePaymentInfo();
+      });
+    });
+
+    document.getElementById('paymentMethod').addEventListener('change', function() {
+      if (this.value) {
+        document.getElementById('paymentInfo').style.display = 'block';
+      }
+    });
+
+    function updatePaymentInfo() {
+      const subscription = document.querySelector('input[name="subscription"]:checked').value;
+      const planText = subscription === 'monthly' ? 'Monthly - ₹49/month' : 'Yearly - ₹499/year';
+      document.getElementById('selectedPlan').textContent = planText;
+    }
+
+    function checkPassword() {
+      const password = document.getElementById("password").value;
+      const requirements = {
+        length: password.length >= 8,
+        upper: /[A-Z]/.test(password),
+        lower: /[a-z]/.test(password),
+        number: /\d/.test(password),
+        special: /[@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password),
+      };
+
+      for (const [key, value] of Object.entries(requirements)) {
+        const elem = document.getElementById(`req-${key}`);
+        if (value) {
+          elem.classList.remove("invalid");
+          elem.classList.add("valid");
+          elem.innerHTML = '<span class="check-icon"></span> ' + elem.textContent.split(' ').slice(1).join(' ');
+        } else {
+          elem.classList.add("invalid");
+          elem.classList.remove("valid");
+          elem.innerHTML = '<span class="cross-icon"></span> ' + elem.textContent.split(' ').slice(1).join(' ');
+        }
+      }
+    }
+
+let pendingLawyer = null;
+let timer;
+let timeLeft = 30;
+let isSubmitting = false;
+
+function openOtpModal(data){
+  pendingLawyer = data;
+  document.getElementById("otpModal").classList.add("active");
+  startTimer();
+}
+
+function closeOtpModal(){
+  document.getElementById("otpModal").classList.remove("active");
+  clearInterval(timer);
+}
+
+function startTimer(){
+  clearInterval(timer);
+
+  timeLeft = 30;
+
+  document.getElementById("resendBtn").style.display="none";
+
+  timer = setInterval(()=>{
+    timeLeft--;
+
+    document.getElementById("timerText").innerText =
+      "Resend in " + timeLeft + " sec";
+
+    if(timeLeft <= 0){
+      clearInterval(timer);
+      document.getElementById("timerText").innerText = "";
+      document.getElementById("resendBtn").style.display="block";
+    }
+
+  },1000);
+}
+
+async function handleRegister(event){
+event.preventDefault();
+
+if(isSubmitting) return;
+
+isSubmitting = true;
+
+let btn = document.getElementById("registerBtn");
+btn.disabled = true;
+btn.innerText = "Please Wait...";
+
+const form = document.getElementById("lawyerRegisterForm");
+//Format: XX/XXXXXX/YYYY where XX are 2 capital letters (e.g., UP/442564/2024)
+
+// alidate Bar License Number format
+const licenseNumber = form.licenseNumber.value.trim();
+const licenseRegex = /^[A-Z]{2}\/\d{2,6}\/\d{4}$/;
+if (!licenseRegex.test(licenseNumber)) {
+  showModal("❌", "Invalid License Number", "Bar License Number must be in the format XX/XXXXXX/YYYY where XX are 2 capital letters (e.g., UP/442564/2024)");
+  isSubmitting = false;
+  btn.disabled = false;
+  btn.innerText = "Create Account";
+  return;
+}
+
+const lawyer = {
+name: form.firstName.value + " " + form.lastName.value,
+email: form.email.value,
+password: form.password.value,
+specialization: form.specialization.value,
+phone: form.phone.value,
+city: form.state.value,
+experience: form.experience.value,
+licenseNumber: form.licenseNumber.value,
+role:"LAWYER"
+};
+
+try{
+
+let res = await fetch(
+"http://localhost:8080/api/lawyer/send-otp",
+{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(lawyer)
+});
+
+if(res.ok){
+openOtpModal(lawyer);
+}else{
+let msg = await res.text();
+showModal("❌","Error",msg);
+}
+
+}catch(err){
+showModal("❌","Error","Server Error");
+}
+
+finally{
+isSubmitting = false;
+btn.disabled = false;
+btn.innerText = "Create Account";
+}
+}
+
+async function verifyOtp(){
+
+let otp = document.getElementById("otpInput").value;
+
+let res = await fetch(
+"http://localhost:8080/api/lawyer/verify-otp",
+{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+email: pendingLawyer.email,
+otp: otp
+})
+});
+
+if(res.ok){
+
+let reg = await fetch(
+"http://localhost:8080/api/lawyer/register",
+{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(pendingLawyer)
+});
+
+if(res.ok){
+  closeOtpModal();
+
+  // 💳 PAYMENT START
+  startLawyerPayment(pendingLawyer);
+
+}else{
+  showModal("❌","Error","Invalid OTP");
+}
+
+}else{
+showModal("❌","Error","Invalid OTP");
+}
+}
+
+async function resendOtp(){
+
+let res = await fetch(
+"http://localhost:8080/api/lawyer/send-otp",
+{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(pendingLawyer)
+});
+
+if(res.ok){
+startTimer();
+showModal("📩","Sent","OTP Resent");
+}
+}
+function startLawyerPayment(lawyerData) {
+
+  const plan = document.querySelector('input[name="subscription"]:checked').value;
+
+  let amount = plan === "monthly" ? 4900 : 49900; // paise
+
+  const options = {
+    key: "rzp_test_Sko97TgXvNSOs3", // tumhari key
+    amount: amount,
+    currency: "INR",
+    name: "CaseIQ",
+    description: "Lawyer Subscription",
+
+    handler: async function (response) {
+
+      // PAYMENT SUCCESS → register lawyer
+      let reg = await fetch(
+        "http://localhost:8080/api/lawyer/register",
+        {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(lawyerData)
+        }
+      );
+
+      if (reg.ok) {
+        closeOtpModal();
+        showModal("✅","Success",
+        "Payment + Registration Done!",
+        false,
+        "../login/lawyer-login.html");
+      } else {
+        showModal("❌","Error","Registration Failed");
+      }
+    },
+
+    prefill: {
+      name: lawyerData.name,
+      email: lawyerData.email,
+      contact: lawyerData.phone
+    },
+
+    theme: {
+      color: "#d4af37"
+    }
+  };
+
+  const rzp = new Razorpay(options);
+  rzp.open();
+}
+  </script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</body>
+</html>

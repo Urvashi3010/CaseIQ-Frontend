@@ -1,0 +1,433 @@
+/* === CASEIQ DASHBOARD MODERN ELEGANT STYLE === */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* 🌆 Add a blurred background image */
+body {
+  margin: 0;
+  height: 100vh;
+  background: url("images/law3.avif") no-repeat center center/cover;
+  position: relative;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+/* Light blur overlay */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.2); /* light transparent layer */
+  backdrop-filter: blur(6px); /* blur strength */
+  -webkit-backdrop-filter: blur(6px);
+  z-index: -1;
+}
+
+body {
+  height: 100vh;
+  background: #e5e7eb; /* soft gray */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #1f2937;
+}
+
+/* === DASHBOARD WRAPPER === */
+.dashboard {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+/* === SIDEBAR === */
+.sidebar {
+  width: 240px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 30px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 3px 0 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+/* === LOGO === */
+.logo-area {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo-area .logo {
+  width: 55px;
+  height: auto;
+  margin-bottom: 8px;
+}
+
+.logo-area h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #0a2342;
+  letter-spacing: 1px;
+}
+
+/* === NAVIGATION === */
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar nav a {
+  text-decoration: none;
+  color: #1f2937;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 10px 12px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+  background: rgba(212, 175, 55, 0.3);
+  color: #0a2342;
+  transform: scale(1.03);
+  box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+}
+
+/* === LOGOUT BUTTON === */
+.logout-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #0a2342;
+  border-radius: 10px;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: linear-gradient(135deg, #d4af37, #caa32b);
+  color: white;
+  box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+}
+
+/* === MAIN AREA === */
+.main {
+  flex: 1;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+/* === TOPBAR === */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 15px 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  margin-bottom: 25px;
+}
+
+.topbar h2 {
+  color: #0a2342;
+  font-weight: 600;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-info span {
+  font-size: 14px;
+  color: #374151;
+}
+
+.user-info img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #d4af37;
+}
+
+/* === CARDS SECTION === */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(15px);
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+}
+
+.card h3 {
+  color: #0a2342;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: #374151;
+  font-weight: 500;
+}
+
+/* === ANALYTICS === */
+.analytics {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 18px;
+  padding: 25px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.analytics h3 {
+  margin-bottom: 15px;
+  color: #0a2342;
+}
+
+.chart-box {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  color: #555;
+  font-style: italic;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* === SEARCH BAR STYLES === */
+.topbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+}
+
+.search-container {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex: 1;
+  max-width: 500px;
+}
+
+.search-bar {
+  flex: 1;
+  padding: 10px 16px;
+  border: 2px solid rgba(212, 175, 55, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  color: #1f2937;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: #d4af37;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.search-bar::placeholder {
+  color: #9ca3af;
+}
+
+.search-btn {
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #d4af37, #caa32b);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.search-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+}
+
+/* === ADMIN CARD STYLES === */
+.admin-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 0;
+  transition: all 0.3s ease;
+}
+
+.admin-card:hover::before {
+  top: -20%;
+  right: -20%;
+}
+
+.card-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.card-number {
+  font-size: 28px;
+  font-weight: 600;
+  color: #d4af37;
+  margin: 8px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.card-label {
+  font-size: 12px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+.card-action {
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(202, 163, 43, 0.2));
+  border: 1px solid #d4af37;
+  color: #0a2342;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.card-action:hover {
+  background: linear-gradient(135deg, #d4af37, #caa32b);
+  color: white;
+  transform: scale(1.05);
+}
+
+/* === ADMIN CONTROLS SECTION === */
+.admin-controls {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 18px;
+  padding: 25px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  margin-bottom: 30px;
+}
+
+.control-item h4 {
+  color: #0a2342;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.action-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.action-btn {
+  padding: 12px 16px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(202, 163, 43, 0.15));
+  border: 2px solid #d4af37;
+  color: #0a2342;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+  background: linear-gradient(135deg, #d4af37, #caa32b);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(212, 175, 55, 0.3);
+}
+
+/* === STATS GRID === */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  border-left: 4px solid #d4af37;
+}
+
+.stat-label {
+  color: #1f2937;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.stat-value {
+  color: #d4af37;
+  font-weight: 600;
+  font-size: 16px;
+}

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Tracking System | CaseIQ</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .case-tracking-page {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 25px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .page-header h1 {
+      color: #0a2342;
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .access-badge {
+      background: rgba(34, 197, 94, 0.2);
+      color: #15803d;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .search-section {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 25px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .search-container {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px 16px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+      border-color: #d4af37;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .search-btn {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #d4af37, #caa32b);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .search-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    }
+
+    .case-card {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 25px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .case-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.2);
+      border-color: #d4af37;
+    }
+
+    .case-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .case-card-header h2 {
+      color: #0a2342;
+      font-size: 18px;
+      margin: 0;
+      flex: 1;
+    }
+
+    .case-status-badge {
+      background: rgba(34, 197, 94, 0.2);
+      color: #15803d;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .case-status-badge.closed {
+      background: rgba(107, 114, 128, 0.2);
+      color: #374151;
+    }
+
+    .case-info {
+      margin-bottom: 20px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .info-label {
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .info-value {
+      color: #0a2342;
+      font-weight: 600;
+    }
+
+    .case-progress-section {
+      margin: 25px 0;
+    }
+
+    .progress-section-title {
+      color: #0a2342;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-item {
+      margin-bottom: 18px;
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .progress-label {
+      color: #374151;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .progress-percentage {
+      background: rgba(212, 175, 55, 0.2);
+      color: #0a2342;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(212, 175, 55, 0.15);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #d4af37, #caa32b);
+      transition: width 0.3s ease;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(212, 175, 55, 0.3);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 8px;
+      border-left: 4px solid #d4af37;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -22px;
+      top: 20px;
+      width: 12px;
+      height: 12px;
+      background: #d4af37;
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+
+    .timeline-date {
+      color: #6b7280;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .timeline-content {
+      color: #0a2342;
+      font-size: 13px;
+    }
+
+    .timeline-progress {
+      background: rgba(212, 175, 55, 0.2);
+      color: #0a2342;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 5px;
+      display: inline-block;
+    }
+
+    .update-form {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    .form-group {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #0a2342;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.6);
+      color: #0a2342;
+      font-size: 13px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: #d4af37;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 8px rgba(212, 175, 55, 0.2);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-update {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #d4af37, #caa32b);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-update:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-clear {
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #0a2342;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-clear:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      color: #0a2342;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #6b7280;
+    }
+
+    .empty-state p {
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .case-tracking-page {
+        padding: 10px;
+      }
+
+      .page-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+
+      .search-container {
+        flex-direction: column;
+      }
+
+      .form-row {
+        flex-direction: column;
+      }
+
+      .button-group {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <h3>CaseIQ</h3>
+      </div>
+      <nav>
+        <a href="lawyer-dashboard.html">🏠 Dashboard</a>
+        <a href="manage-client.html">📂 My Clients</a>
+        <a href="hearing.html">📅 Hearings</a>
+        <a href="case-tracking.html" class="active">📜 Case Tracker</a>
+        <a href="lawyer-case-notes.html">📝 Case Notes</a>
+        <a href="lawyer-profile-update.html">⚙️ Profile</a>
+      </nav>
+      <button class="logout-btn" onclick="window.location.href='../login/lawyer-login.html'">🚪 Logout</button>
+    </aside>
+
+    <main class="main case-tracking-page">
+      <header class="topbar">
+        <h2>Case Tracking System 📊</h2>
+        <a href="lawyer-dashboard.html" class="back-btn">← Back to Dashboard</a>
+      </header>
+
+      <div class="page-header">
+        <h1>📋 Case Tracking</h1>
+        <span class="access-badge">🔐 Lawyer Only</span>
+      </div>
+
+      <div class="search-section" id="searchSection">
+        <h3>🔍 Search Case</h3>
+        <div class="search-container">
+          <input type="text" id="searchInput" class="search-input" placeholder="Enter client name to search case...">
+          <button id="searchBtn" class="search-btn">Search</button>
+        </div>
+      </div>
+
+      <div class="case-card hidden" id="caseCard">
+        <div class="case-card-header">
+          <h2 id="caseName">Case Name</h2>
+          <span class="case-status-badge" id="caseStatus">Active</span>
+        </div>
+        <div class="case-info">
+          <div class="info-row">
+            <span class="info-label">Client:</span>
+            <span class="info-value" id="clientName">Client Name</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Case ID:</span>
+            <span class="info-value" id="caseId">Case ID</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Filing Date:</span>
+            <span class="info-value" id="filingDate">Filing Date</span>
+          </div>
+        </div>
+        <div class="case-progress-section">
+          <div class="progress-section-title">
+            📈 Case Progress
+          </div>
+          <div class="progress-item">
+            <div class="progress-label-row">
+              <span class="progress-label">Overall Progress</span>
+              <span class="progress-percentage" id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="case-progress-section">
+          <div class="progress-section-title">
+            📝 Case Updates Timeline
+          </div>
+          <div class="timeline" id="updatesTimeline">
+            <div class="empty-state">
+              <p>No updates yet.</p>
+            </div>
+          </div>
+        </div>
+        <div class="update-form">
+          <h4>Add New Update</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Progress Percentage:</label>
+              <input type="number" id="progressInput" placeholder="0-100" min="0" max="100">
+            </div>
+            <div class="form-group">
+              <label>Hearing Date (Optional):</label>
+              <input type="date" id="hearingDateInput">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Update Note:</label>
+            <textarea id="noteInput" placeholder="Describe the latest developments..."></textarea>
+          </div>
+          <div class="button-group">
+            <button class="btn-clear" onclick="clearForm()">Clear Form</button>
+            <button class="btn-update" onclick="addUpdate()">Add Update</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+
+    let currentCase = null;
+const API_BASE = "http://localhost:8080";
+
+window.onload = () => {
+  const searchSection = document.getElementById('searchSection');
+  const caseCard = document.getElementById('caseCard');
+
+  caseCard.classList.add('hidden');
+  searchSection.classList.remove('hidden');
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const caseId = urlParams.get('caseId');
+
+  if (caseId) {
+    loadCaseById(parseInt(caseId));
+  }
+};
+
+
+    // Search functionality
+    document.getElementById('searchBtn').addEventListener('click', searchCase);
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        searchCase();
+      }
+    });
+
+    async function searchCase() {
+  const name = document.getElementById("searchInput").value.trim();
+
+  if (!name) {
+    alert("Please enter client name");
+    return;
+  }
+
+  try {
+    const res = await fetch(`http://localhost:8080/cases/search?clientName=${name}`);
+
+    if (!res.ok) {
+      alert("Case not found");
+      return;
+    }
+
+    const data = await res.json();
+
+    console.log("DATA:", data); // 🔥 check in console
+
+    loadCase(data);
+
+  } catch (err) {
+    console.error("Error:", err);
+    alert("Error fetching case");
+  }
+}
+
+    async function loadCaseById(id) {
+  try {
+    const res = await fetch(`http://localhost:8080/cases/${id}`);
+    const data = await res.json();
+
+    loadCase(data);
+
+  } catch (err) {
+    alert("Case not found");
+  }
+}
+
+    function loadCase(caseData) {
+
+console.log("FULL CASE DATA =", caseData);
+      currentCase = caseData;
+
+      // Hide search section
+      document.getElementById('searchSection').classList.add('hidden');
+
+      // Show case card
+      document.getElementById('caseCard').classList.remove('hidden');
+
+      // Populate case details
+      document.getElementById('caseName').textContent = caseData.caseName;
+      document.getElementById('clientName').textContent = caseData.clientName;
+      document.getElementById('caseId').textContent = caseData.id;
+      document.getElementById('filingDate').textContent =
+      caseData.filingDate ? formatDate(caseData.filingDate) : "Not Available";
+
+      const statusBadge = document.getElementById('caseStatus');
+      statusBadge.textContent = caseData.status === 'ACTIVE' ? 'Active' : 'Closed';
+      statusBadge.classList.toggle('closed', caseData.status !== 'ACTIVE');
+
+      // Update progress
+      updateProgress(caseData.progress || 0);
+      fetch(`http://localhost:8080/cases/case-updates/${caseData.id}`)
+      .then(res => res.json())
+      .then(data => loadUpdates(data));
+    }
+
+    function updateProgress(progress) {
+      document.getElementById('progressPercent').textContent = progress + '%';
+      document.getElementById('progressFill').style.width = progress + '%';
+    }
+
+    function loadUpdates(updates) {
+
+ const timeline = document.getElementById('updatesTimeline');
+
+ if (!updates || updates.length === 0) {
+   timeline.innerHTML = "<p>No updates yet</p>";
+   return;
+ }
+
+ timeline.innerHTML = "";
+
+ updates.forEach(update => {
+
+   timeline.innerHTML += `
+   <div class="timeline-item">
+      <div class="timeline-date">${update.createdAt || ""}</div>
+      <div class="timeline-content">
+        ${update.note}
+        <div class="timeline-progress">${update.progress}%</div>
+      </div>
+   </div>
+   `;
+ });
+}
+
+    async function addUpdate() {
+
+  const progress = parseInt(document.getElementById('progressInput').value);
+  const hearingDate = document.getElementById('hearingDateInput').value;
+  const note = document.getElementById('noteInput').value.trim();
+
+  const lawyer = JSON.parse(localStorage.getItem("caseiq_lawyer"));
+
+if (!lawyer || !lawyer.id) {
+  alert("Please login first!");
+  window.location.href = "../login/lawyer-login.html";
+  return;
+}
+
+const lawyerId = lawyer.id;
+
+  await fetch("http://localhost:8080/cases/case-updates", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      caseId: currentCase.id,
+      note: note,
+      progress: progress,
+      hearingDate: hearingDate,
+      updatedBy: lawyer.name
+    })
+  });
+
+  alert("Update Added Successfully");
+
+  clearForm();
+
+  loadCaseById(currentCase.id);   
+}
+    function clearForm() {
+      document.getElementById('progressInput').value = '';
+      document.getElementById('hearingDateInput').value = '';
+      document.getElementById('noteInput').value = '';
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+    }
+  </script>
+</body>
+</html>

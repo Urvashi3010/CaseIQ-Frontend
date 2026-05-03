@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Case Prediction | CaseIQ</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .ai-prediction-page {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 25px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .page-header h1 {
+      color: #0a2342;
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .access-info {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 25px;
+      color: #374151;
+      font-size: 13px;
+    }
+
+    .access-info strong {
+      color: #0a2342;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      color: #0a2342;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(8px);
+      font-size: 14px;
+      color: #0a2342;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      outline: none;
+      border-color: #d4af37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .form-input::placeholder {
+      color: #9ca3af;
+    }
+
+    .predict-btn {
+      width: 100%;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #d4af37, #caa32b);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .predict-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .result-display {
+      margin-top: 20px;
+      padding: 20px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0a2342;
+    }
+
+    .prediction-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 25px;
+    }
+
+    .prediction-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(212, 175, 55, 0.05));
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 28px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      box-shadow: 0 6px 25px rgba(212, 175, 55, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .prediction-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(212, 175, 55, 0.25);
+      border-color: #d4af37;
+    }
+
+    .prediction-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .prediction-header h2 {
+      color: #0a2342;
+      font-size: 18px;
+      margin: 0;
+      flex: 1;
+    }
+
+    .prediction-badge {
+      background: linear-gradient(135deg, #d4af37, #caa32b);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .case-info {
+      margin-bottom: 22px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .info-label {
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .info-value {
+      color: #0a2342;
+      font-weight: 600;
+    }
+
+    .win-probability-section {
+      background: rgba(212, 175, 55, 0.15);
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .win-label {
+      color: #6b7280;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .win-percentage {
+      font-size: 42px;
+      font-weight: 700;
+      color: #d4af37;
+      margin: 10px 0;
+      line-height: 1;
+    }
+
+    .win-description {
+      font-size: 13px;
+      color: #374151;
+      font-weight: 500;
+    }
+
+    .prediction-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .metric-item {
+      background: rgba(255, 255, 255, 0.3);
+      padding: 12px;
+      border-radius: 10px;
+      border-left: 4px solid #d4af37;
+    }
+
+    .metric-label {
+      color: #374151;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      color: #0a2342;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .metric-bar {
+      height: 6px;
+      background: rgba(212, 175, 55, 0.2);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .metric-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #d4af37, #caa32b);
+      transition: width 0.3s ease;
+    }
+
+    .analysis-section {
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 2px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .analysis-title {
+      color: #0a2342;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .score-box {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(212, 175, 55, 0.1));
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .score-name {
+      color: #6b7280;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .score-number {
+      color: #0a2342;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .score-max {
+      color: #9ca3af;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .read-only-badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.1);
+      color: #1e40af;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      color: #0a2342;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+    }
+
+    @media (max-width: 1200px) {
+      .prediction-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .score-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .score-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+const user = JSON.parse(localStorage.getItem("caseiq_user"));
+
+if (!user) {
+  alert("Please login as user first");
+  window.location.href = "../login/user-login.html";
+}
+</script>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <h3>CaseIQ</h3>
+      </div>
+      <nav>
+        <a href="user-dashboard.html">🏠 Dashboard</a>
+        <a href="my-cases.html">📁 My Cases</a>
+        <a href="find-lawyer.html" >👨‍⚖️ Find Lawyers</a>
+        <a href="case-tracking-user-view.html">📊 Case Tracking</a>
+        <a href="ai-prediction.html" class="active">🤖 AI Prediction</a>
+        <a href="#">⚙️ Settings</a>
+      </nav>
+      <button class="logout-btn" onclick="window.location.href='../login/lawyer-login.html'">🚪 Logout</button>
+    </aside>
+
+    <main class="main ai-prediction-page">
+      <header class="topbar">
+        <h2>🤖 AI Case Prediction & Analysis</h2>
+        <a href="user-dashboard.html" class="back-btn">← Back to Dashboard</a>
+      </header>
+
+      <div class="page-header">
+        <h1>AI-Powered Case Analytics</h1>
+      </div>
+
+      <div class="prediction-card">
+
+        <h2>Enter Case Details</h2>
+
+        <div class="form-group">
+          <label for="caseType" class="form-label">Case Type</label>
+          <input id="caseType" class="form-input" placeholder="civil/criminal" />
+        </div>
+
+        <div class="form-group">
+          <label for="hearings" class="form-label">Hearings Count</label>
+          <input id="hearings" class="form-input" type="number" placeholder="Enter number of hearings" />
+        </div>
+
+        <div class="form-group">
+          <label for="evidence" class="form-label">Evidence Strength</label>
+          <select id="evidence" class="form-select">
+            <option value="low">Low Evidence</option>
+            <option value="medium">Medium Evidence</option>
+            <option value="high">High Evidence</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="experience" class="form-label">Lawyer Experience (years)</label>
+          <input id="experience" class="form-input" type="number" placeholder="Enter years of experience" />
+        </div>
+
+        <div class="form-group">
+          <label for="adjournments" class="form-label">Adjournments</label>
+          <input id="adjournments" class="form-input" type="number" placeholder="Enter number of adjournments" />
+        </div>
+
+        <div class="form-group">
+          <label for="caseAge" class="form-label">Case Age (days)</label>
+          <input id="caseAge" class="form-input" type="number" placeholder="Enter case age in days" />
+        </div>
+
+        <div class="form-group">
+          <label for="court" class="form-label">Court Level</label>
+          <select id="court" class="form-select">
+            <option value="district">District Court</option>
+            <option value="high">High Court</option>
+            <option value="supreme">Supreme Court</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="activity" class="form-label">Lawyer Activity</label>
+          <select id="activity" class="form-select">
+            <option value="low">Low Activity</option>
+            <option value="medium">Medium Activity</option>
+            <option value="high">High Activity</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="opponent" class="form-label">Opponent Strength</label>
+          <select id="opponent" class="form-select">
+            <option value="low">Weak Opponent</option>
+            <option value="medium">Medium Opponent</option>
+            <option value="high">Strong Opponent</option>
+          </select>
+        </div>
+
+        <button onclick="getPrediction()" class="predict-btn">Get Prediction</button>
+
+        <div id="result" class="result-display" style="display: none;"></div>
+
+      </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    
+async function getPrediction() {
+
+  const data = {
+    case_type: document.getElementById("caseType").value,
+    hearings_count: Number(document.getElementById("hearings").value),
+    evidence_strength: document.getElementById("evidence").value,
+    lawyer_experience: Number(document.getElementById("experience").value),
+    adjournments: Number(document.getElementById("adjournments").value),
+    case_age_days: Number(document.getElementById("caseAge").value),
+    court_level: document.getElementById("court").value,
+    lawyer_activity: document.getElementById("activity").value,
+    opponent_strength: document.getElementById("opponent").value
+  };
+
+  try {
+    const res = await fetch("http://localhost:8080/api/predict", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    console.log("STATUS:", res.status);
+
+    const text = await res.text();
+    console.log("RAW RESPONSE:", text);
+
+    let result;
+
+    try {
+      result = JSON.parse(text);
+    } catch (e) {
+      throw new Error(text);
+    }
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+
+    if (result.error) {
+      resultDiv.innerHTML = `<strong style="color:red;">${result.error}</strong>`;
+    } else {
+      resultDiv.innerHTML = `<strong>Winning Chance: ${result.winning_probability}%</strong>`;
+    }
+
+  } catch (error) {
+    console.log("FULL ERROR:", error);
+    alert("Error: " + error.message);
+  }
+}
+</script>
+</body>
+</html>

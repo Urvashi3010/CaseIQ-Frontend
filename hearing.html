@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hearings | CaseIQ</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    /* Hearings Specific Styles */
+    .search-container {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-bar {
+      flex: 1;
+      min-width: 200px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 12px 16px 12px 40px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .search-bar input:focus {
+      border-color: #d4af37;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .search-bar::before {
+      content: "🔍";
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+      color: #0a2342;
+      font-weight: 600;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(212, 175, 55, 0.5);
+      border-color: #d4af37;
+      transform: scale(1.05);
+    }
+
+    .add-hearing-btn {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #d4af37, #caa32b);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .add-hearing-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Table Styles */
+    .table-container {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: rgba(212, 175, 55, 0.1);
+      padding: 15px;
+      text-align: left;
+      color: #0a2342;
+      font-weight: 600;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+    }
+
+    td {
+      padding: 12px 15px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      color: #374151;
+    }
+
+    tr:hover {
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      margin-right: 8px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .view-btn {
+      background: rgba(59, 130, 246, 0.2);
+      color: #1e40af;
+    }
+
+    .view-btn:hover {
+      background: rgba(59, 130, 246, 0.4);
+    }
+
+    .edit-btn {
+      background: rgba(59, 130, 246, 0.2);
+      color: #1e40af;
+    }
+
+    .edit-btn:hover {
+      background: rgba(59, 130, 246, 0.4);
+    }
+
+    .reschedule-btn {
+      background: rgba(251, 146, 60, 0.2);
+      color: #92400e;
+    }
+
+    .reschedule-btn:hover {
+      background: rgba(251, 146, 60, 0.4);
+    }
+
+    .cancel-btn {
+      background: rgba(239, 68, 68, 0.2);
+      color: #dc2626;
+    }
+
+    .cancel-btn:hover {
+      background: rgba(239, 68, 68, 0.4);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .status-upcoming {
+      background: rgba(59, 130, 246, 0.2);
+      color: #1e40af;
+    }
+
+    .status-scheduled {
+      background: rgba(34, 197, 94, 0.2);
+      color: #15803d;
+    }
+
+    .status-completed {
+      background: rgba(107, 114, 128, 0.2);
+      color: #374151;
+    }
+
+    .status-postponed {
+      background: rgba(251, 146, 60, 0.2);
+      color: #92400e;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background: rgba(255, 255, 255, 0.95);
+      margin: 10% auto;
+      padding: 25px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 18px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    }
+
+    .modal h3 {
+      color: #0a2342;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #0a2342;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #d4af37;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: flex-end;
+    }
+
+    .modal-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .btn-cancel {
+      background: rgba(107, 114, 128, 0.2);
+      color: #374151;
+    }
+
+    .btn-cancel:hover {
+      background: rgba(107, 114, 128, 0.4);
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #d4af37, #caa32b);
+      color: white;
+    }
+
+    .btn-save:hover {
+      transform: scale(1.02);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .search-container {
+        flex-direction: column;
+      }
+
+      table {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <h3>CaseIQ</h3>
+      </div>
+      <nav>
+        <a href="lawyer-dashboard.html">🏠 Dashboard</a>
+        <a href="manage-client.html">📋 Manage Clients</a>
+        <a href="manage-cases.html">📋 Manage Cases</a>
+        <a href="hearing.html" class="active">📅 Hearings</a>
+        <a href="case-tracking.html">📜 Case Tracker</a>
+        <a href="lawyer-profile-update.html">⚙️ Profile</a>
+      </nav>
+      <button class="logout-btn" onclick="window.location.href='../login/lawyer-login.html'">🚪 Logout</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h2>Hearings 📅</h2>
+      </header>
+
+      <!-- Search Bar Section -->
+      <div class="search-container">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search hearings by case ID, court, or date...">
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+          <button class="filter-btn" data-filter="postponed">Postponed</button>
+        </div>
+        <button class="add-hearing-btn" onclick="openScheduleModal()">+ Schedule New Hearing</button>
+      </div>
+
+      <!-- Hearings Table -->
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Hearing ID</th>
+              <th>Case ID</th>
+              <th>Court Name</th>
+              <th>Hearing Date & Time</th>
+              <th>Judge Name</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="hearingsTableBody">
+            <!-- Dynamically populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Schedule Hearing Modal -->
+  <div id="scheduleModal" class="modal">
+    <div class="modal-content">
+      <h3>Schedule New Hearing</h3>
+      <div class="form-group">
+        <label for="caseId">Case ID:</label>
+        <input type="text" id="caseId" placeholder="e.g. CS-2026-001" required>
+      </div>
+      <div class="form-group">
+        <label for="courtName">Court Name:</label>
+        <input type="text" id="courtName" placeholder="e.g. District Court, Delhi" required>
+      </div>
+      <div class="form-group">
+        <label for="hearingDate">Hearing Date:</label>
+        <input type="date" id="hearingDate" required>
+      </div>
+      <div class="form-group">
+        <label for="hearingTime">Hearing Time:</label>
+        <input type="time" id="hearingTime" required>
+      </div>
+      <div class="form-group">
+        <label for="judgeName">Judge Name:</label>
+        <input type="text" id="judgeName" placeholder="e.g. Hon. Justice A. Sharma" required>
+      </div>
+      <div class="modal-buttons">
+        <button class="modal-btn btn-cancel" onclick="closeScheduleModal()">Cancel</button>
+        <button class="modal-btn btn-save" onclick="saveHearing()">Schedule</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reschedule Hearing Modal -->
+  <div id="rescheduleModal" class="modal">
+    <div class="modal-content">
+      <h3>Reschedule Hearing</h3>
+      <div class="form-group">
+        <label for="rescheduleDate">New Date:</label>
+        <input type="date" id="rescheduleDate" required>
+      </div>
+      <div class="form-group">
+        <label for="rescheduleTime">New Time:</label>
+        <input type="time" id="rescheduleTime" required>
+      </div>
+      <div class="form-group">
+        <label for="rescheduleReason">Reason for Rescheduling:</label>
+        <input type="text" id="rescheduleReason" placeholder="Enter reason..." required>
+      </div>
+      <div class="modal-buttons">
+        <button class="modal-btn btn-cancel" onclick="closeRescheduleModal()">Cancel</button>
+        <button class="modal-btn btn-save" onclick="saveReschedule()">Reschedule</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+
+   const lawyer = JSON.parse(localStorage.getItem("caseiq_lawyer"));
+
+if (!lawyer) {
+  alert("Please login first!");
+  window.location.href = "../login/lawyer-login.html";
+}
+  
+    let allHearings = [];
+    let currentEditingId = null;
+
+    // Render all hearings in table
+    function renderHearings() {
+      const tbody = document.getElementById('hearingsTableBody');
+      tbody.innerHTML = '';
+      
+      allHearings.forEach(hearing => {
+        const row = document.createElement('tr');
+        const statusClass = `status-${hearing.status}`;
+        const statusText = hearing.status.charAt(0).toUpperCase() + hearing.status.slice(1);
+        
+        row.innerHTML = `
+          <td>${hearing.id}</td>
+          <td>${hearing.caseId}</td>
+          <td>${hearing.court}</td>
+          <td>${formatDate(hearing.date)} - ${hearing.time}</td>
+          <td>${hearing.judge}</td>
+          <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+          <td>
+            ${hearing.status === 'upcoming' ? `<button class="action-btn reschedule-btn" onclick="openRescheduleModal('${hearing.id}')">Reschedule</button>
+            <button class="action-btn cancel-btn" onclick="cancelHearing('${hearing.id}')">Cancel</button>` : ''}
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      applyFilters();
+    }
+
+    // Format date for display
+    function formatDate(dateStr) {
+      const date = new Date(dateStr);
+      return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    // Open schedule modal
+    function openScheduleModal() {
+      document.getElementById('scheduleModal').style.display = 'block';
+    }
+
+    // Close schedule modal
+    function closeScheduleModal() {
+      document.getElementById('scheduleModal').style.display = 'none';
+      document.getElementById('caseId').value = '';
+      document.getElementById('courtName').value = '';
+      document.getElementById('hearingDate').value = '';
+      document.getElementById('hearingTime').value = '';
+      document.getElementById('judgeName').value = '';
+    }
+
+    // Open reschedule modal
+    function openRescheduleModal(hearingId) {
+      currentEditingId = hearingId;
+      document.getElementById('rescheduleModal').style.display = 'block';
+    }
+
+    // Close reschedule modal
+    function closeRescheduleModal() {
+      document.getElementById('rescheduleModal').style.display = 'none';
+      document.getElementById('rescheduleDate').value = '';
+      document.getElementById('rescheduleTime').value = '';
+      document.getElementById('rescheduleReason').value = '';
+      currentEditingId = null;
+    }
+
+    function saveReschedule() {
+    const data = {
+        date: document.getElementById("rescheduleDate").value,
+        time: document.getElementById("rescheduleTime").value,
+        status: "postponed"
+    };
+
+    fetch("http://localhost:8080/api/hearing/update/" + currentEditingId, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(() => {
+        alert("Updated ✅");
+        closeRescheduleModal();
+        loadHearings();
+    });
+}
+
+    function cancelHearing(id) {
+    fetch("http://localhost:8080/api/hearing/delete/" + id, {
+        method: "DELETE"
+    })
+    .then(() => {
+        alert("Deleted ✅");
+        loadHearings();
+    });
+}
+
+
+    // View hearing details
+    function viewHearing(hearingId) {
+      const hearing = allHearings.find(h => h.id == hearingId);
+      if (hearing) {
+        alert(`Hearing Details:\nID: ${hearing.id}\nCase: ${hearing.caseId}\nCourt: ${hearing.court}\nDate: ${formatDate(hearing.date)}\nTime: ${hearing.time}\nJudge: ${hearing.judge}\nStatus: ${hearing.status}`);
+      }
+    }
+
+    // Filter functionality
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+        applyFilters();
+      });
+    });
+
+  function applyFilters() {
+  const activeFilter = document.querySelector('.filter-btn.active');
+  const filter = activeFilter.getAttribute('data-filter');
+  const tableRows = document.querySelectorAll('#hearingsTableBody tr');
+
+  tableRows.forEach(row => {
+    const statusBadge = row.querySelector('.status-badge');
+    const statusClass = statusBadge ? statusBadge.className : '';
+
+    if (filter === 'all') {
+      row.style.display = '';
+    } else {
+      row.style.display = statusClass.includes(`status-${filter}`) ? '' : 'none';
+    }
+  });
+
+  applySearch();
+}
+
+    // Search functionality - initialized after DOM is ready
+    function initSearchListener() {
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.addEventListener('keyup', applySearch);
+      }
+    }
+
+    function applySearch() {
+      const searchInput = document.getElementById('searchInput');
+      const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
+      const tableRows = document.querySelectorAll('#hearingsTableBody tr');
+
+      tableRows.forEach(row => {
+        const isVisible = row.style.display !== 'none';
+        const text = row.textContent.toLowerCase();
+        
+        if (isVisible && text.includes(searchTerm)) {
+          row.style.display = '';
+        } else if (isVisible) {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const scheduleModal = document.getElementById('scheduleModal');
+      const rescheduleModal = document.getElementById('rescheduleModal');
+      
+      if (event.target === scheduleModal) {
+        closeScheduleModal();
+      }
+      if (event.target === rescheduleModal) {
+        closeRescheduleModal();
+      }
+    };
+
+    window.addEventListener('load', function() {
+  initSearchListener();
+  loadHearings();   // 🔥 VERY IMPORTANT
+  loadCaseOptions(); // Load case options for scheduling
+});
+
+    function loadHearings() {
+
+  const lawyer = JSON.parse(localStorage.getItem("caseiq_lawyer"));
+
+  fetch("http://localhost:8080/api/hearing/lawyer/" + lawyer.id)
+    .then(res => res.json())
+    .then(data => {
+      allHearings = data;
+      renderHearings();
+    })
+    .catch(err => {
+   console.log(err);
+   alert("Error loading hearings");
+});
+}
+    function loadCaseOptions() {
+ const lawyer = JSON.parse(localStorage.getItem("caseiq_lawyer"));
+
+ fetch("http://localhost:8080/cases/lawyer/" + lawyer.id)
+ .then(res => res.json())
+ .then(data => {
+
+   const select = document.getElementById("caseId");
+   select.innerHTML = "";
+
+   data
+   .filter(c => c.status === "ACTIVE")
+   .forEach(c => {
+      select.innerHTML += `
+        <option value="${c.id}">
+          ${c.clientName} - ${c.caseName}
+        </option>
+      `;
+   });
+ });
+}
+    function saveHearing() {
+
+const lawyer = JSON.parse(localStorage.getItem("caseiq_lawyer"));
+ const data = {
+   caseId: parseInt(document.getElementById("caseId").value), // case id yaha
+   lawyerId: lawyer.id, // auto login se
+   court: document.getElementById("courtName").value,
+   date: document.getElementById("hearingDate").value,
+   time: document.getElementById("hearingTime").value,
+   judge: document.getElementById("judgeName").value,
+   status: "upcoming"
+ };
+
+ fetch("http://localhost:8080/api/hearing/create", {
+   method: "POST",
+   headers: {
+     "Content-Type": "application/json"
+   },
+   body: JSON.stringify(data)
+ })
+ .then(() => {
+   alert("Hearing Saved ✅");
+   loadHearings();
+ });
+}
+  </script>
+
+</body>
+</html>

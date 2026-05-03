@@ -1,0 +1,22 @@
+/* 🌆 Common Blurred Background for All Pages */
+body {
+  margin: 0;
+  height: 100vh;
+  background: url("../images/law3.avif") no-repeat center center/cover;
+  background-attachment: fixed;
+  background-size: cover;
+  position: relative;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+/* 🌫️ Light blur overlay effect */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: -1;
+}

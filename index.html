@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="refresh" content="0; url=login/user-login.html">
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CaseIQ Dashboard</title>
+
+    <link rel="stylesheet" href="../css/background.css">
+
+    <!-- ✅ Correct CSS Path -->
+    <link rel="stylesheet" href="../css/style.css">
+
+
+
+    <!-- Optional: Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo-area">
+          <img src="../images/caseiq-legal-logo.png" alt="CaseIQ Logo" class="logo" />
+          <h3>CaseIQ</h3>
+        </div>
+        <nav>
+          <a href="#" class="active">🏠 Dashboard</a>
+          <a href="#">⚖️ My Cases</a>
+          <a href="#">👩‍💼 Lawyers</a>
+          <a href="#">📅 Calendar</a>
+          <a href="#">💰 Payments</a>
+          <a href="#">📊 Analytics</a>
+          <a href="#">⚙️ Settings</a>
+        </nav>
+        <button class="logout-btn">🚪 Logout</button>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main">
+        <header class="topbar">
+          <h2>Welcome, Urvashi 👋</h2>
+          <div class="user-info">
+            <span>Case Manager</span>
+            <img src="../images/user.png" alt="User" />
+          </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <section class="cards">
+          <div class="card">
+            <h3>Active Cases</h3>
+            <p>12 Ongoing</p>
+          </div>
+          <div class="card">
+            <h3>Resolved Cases</h3>
+            <p>34 Completed</p>
+          </div>
+          <div class="card">
+            <h3>Upcoming Hearings</h3>
+            <p>5 Scheduled</p>
+          </div>
+        </section>
+
+        <section class="analytics">
+          <h3>Monthly Performance Overview</h3>
+          <div class="chart-box">
+            <p>📊 (Add your chart here – can integrate with Chart.js)</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

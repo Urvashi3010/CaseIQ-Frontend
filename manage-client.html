@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Clients | CaseIQ</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    /* Manage Clients Specific Styles */
+    .search-container {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-bar {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 12px 16px 12px 40px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .search-bar input:focus {
+      border-color: #d4af37;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .search-bar::before {
+      content: "🔍";
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(8px);
+      color: #0a2342;
+      font-weight: 600;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: rgba(212, 175, 55, 0.5);
+      border-color: #d4af37;
+      transform: scale(1.05);
+    }
+
+    /* Table Styles */
+    .table-container {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: rgba(212, 175, 55, 0.1);
+      padding: 15px;
+      text-align: left;
+      color: #0a2342;
+      font-weight: 600;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+    }
+
+    td {
+      padding: 12px 15px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      color: #374151;
+    }
+
+    tr:hover {
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      margin-right: 8px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .edit-btn {
+      background: rgba(59, 130, 246, 0.2);
+      color: #1e40af;
+    }
+
+    .edit-btn:hover {
+      background: rgba(59, 130, 246, 0.4);
+    }
+
+    .delete-btn {
+      background: rgba(239, 68, 68, 0.2);
+      color: #991b1b;
+    }
+
+    .delete-btn:hover {
+      background: rgba(239, 68, 68, 0.4);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .status-active {
+      background: rgba(34, 197, 94, 0.2);
+      color: #15803d;
+    }
+
+    .status-inactive {
+      background: rgba(107, 114, 128, 0.2);
+      color: #374151;
+    }
+
+    @media (max-width: 768px) {
+      .search-container {
+        flex-direction: column;
+      }
+
+      table {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <h3>CaseIQ</h3>
+      </div>
+      <nav>
+        <a href="lawyer-dashboard.html">🏠 Dashboard</a>
+        <a href="manage-client.html" class="active">📋 Manage Clients</a>
+        <a href="manage-cases.html">📋 Manage Cases</a>
+        <a href="hearing.html">📅 Hearings</a>
+        <a href="case-tracking.html">📜 Case Tracker</a>
+        <a href="lawyer-profile-update.html">⚙️ Profile</a>
+      </nav>
+      <button class="logout-btn" onclick="window.location.href='../login/lawyer-login.html'">🚪 Logout</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h2>Manage Clients 👥</h2>
+      </header>
+
+      <!-- Search Bar Section -->
+      <div class="search-container">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search clients by name, email, or phone...">
+        </div>
+        <div class="filter-tabs">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="inactive">Inactive</button>
+        </div>
+      </div>
+
+      <!-- Clients Table -->
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Client ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Cases</th>
+              <th>View</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="clientsTableBody">
+            <!-- Clients will be populated dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+
+    const lawyerData = JSON.parse(localStorage.getItem("caseiq_lawyer"));
+
+if (!lawyerData) {
+  alert("Please login first!");
+  window.location.href = "../login/lawyer-login.html";
+}
+    let allClients = [];
+    let allCases = [];
+
+   async function initializeClientsPage() {
+
+  const lawyer = JSON.parse(localStorage.getItem("caseiq_lawyer"));
+
+  try {
+    const res = await fetch(`http://localhost:8080/cases/lawyer/${lawyer.id}`);
+    const data = await res.json();
+
+    allCases = data;
+
+    generateClientsFromCases();
+    renderClients();
+    setupFilters();
+    setupSearch();
+
+  } catch (error) {
+    console.error("Error loading clients:", error);
+    alert("Failed to load clients");
+  }
+}
+function generateClientsFromCases() {
+  const clientMap = new Map();
+
+  allCases.forEach(caseData => {
+
+    const clientName = caseData.clientName; // 🔥 CHANGE HERE
+
+    if (!clientMap.has(clientName)) {
+
+      const clientCases = allCases.filter(c => c.clientName === clientName);
+      const activeCases = clientCases.filter(c => c.status === 'ACTIVE').length;
+
+      const status = activeCases > 0 ? 'active' : 'inactive';
+
+      clientMap.set(clientName, {
+        id: `CL-${String(clientMap.size + 1).padStart(3, '0')}`,
+        name: clientName,
+        email: caseData.user?.email || "N/A",
+        phone: caseData.user?.phone || "N/A",
+        totalCases: clientCases.length,
+        activeCases: activeCases,
+        status: status
+      });
+    }
+  });
+
+  allClients = Array.from(clientMap.values());
+}
+    // Render clients table
+    function renderClients() {
+      const tbody = document.getElementById('clientsTableBody');
+      tbody.innerHTML = '';
+
+      if (allClients.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #6b7280; padding: 40px;">No clients found</td></tr>';
+        return;
+      }
+
+      allClients.forEach(client => {
+        const row = document.createElement('tr');
+        row.style.cursor = "pointer";
+
+row.onclick = () => {
+  localStorage.setItem("selectedClient", JSON.stringify(client));
+  window.location.href = "client-cases.html";
+};
+        const statusClass = `status-${client.status}`;
+        const statusText = client.status.charAt(0).toUpperCase() + client.status.slice(1);
+
+        row.innerHTML = `
+          <td>${client.id}</td>
+          <td>${client.name}</td>
+          <td>${client.email}</td>
+          <td>${client.phone}</td>
+          <td>${client.totalCases}</td>
+          <td>
+            <button class="action-btn edit-btn" onclick="event.stopPropagation(); viewClient('${JSON.stringify(client).replace(/'/g, "&#39;")}')">View</button>
+          </td>
+          <td>
+            <button class="action-btn delete-btn" onclick="event.stopPropagation(); deleteClient('${client.id}')">Delete</button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      applyFilters();
+    }
+
+    // Setup filter functionality
+    function setupFilters() {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          this.classList.add('active');
+          applyFilters();
+        });
+      });
+    }
+
+    // Apply filters
+    function applyFilters() {
+      const activeFilter = document.querySelector('.filter-btn.active');
+      const filter = activeFilter.getAttribute('data-filter');
+      const tableRows = document.querySelectorAll('#clientsTableBody tr');
+
+      tableRows.forEach(row => {
+        if (row.cells.length === 1) return; // Skip "no clients" message row
+
+        const statusBadge = row.querySelector('.status-badge');
+        const statusClass = statusBadge ? statusBadge.className : '';
+
+        if (filter === 'all') {
+          row.style.display = '';
+        } else {
+          row.style.display = statusClass.includes(`status-${filter}`) ? '' : 'none';
+        }
+      });
+
+      applySearch();
+    }
+
+    // Setup search functionality
+    function setupSearch() {
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) {
+        searchInput.addEventListener('keyup', applySearch);
+      }
+    }
+
+    // Apply search
+    function applySearch() {
+      const searchInput = document.getElementById('searchInput');
+      const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
+      const tableRows = document.querySelectorAll('#clientsTableBody tr');
+
+      tableRows.forEach(row => {
+        if (row.cells.length === 1) return; // Skip "no clients" message row
+
+        const isVisible = row.style.display !== 'none';
+        const text = row.textContent.toLowerCase();
+
+        if (isVisible && text.includes(searchTerm)) {
+          row.style.display = '';
+        } else if (isVisible) {
+          row.style.display = 'none';
+        }
+      });
+    }
+
+    // View client details
+    function viewClient(clientJson) {
+      const client = JSON.parse(clientJson);
+      localStorage.setItem("selectedClientForView", JSON.stringify(client));
+      window.location.href = "view.html";
+    }
+
+    // Delete client
+    function deleteClient(clientId) {
+      const client = allClients.find(c => c.id === clientId);
+      if (client) {
+        if (confirm(`Are you sure you want to delete client "${client.name}"? This will also remove all their cases.`)) {
+          // Remove all cases for this client
+          allCases = allCases.filter(c => c.clientName !== client.name);
+          localStorage.setItem('caseiq_cases', JSON.stringify(allCases));
+
+          // Remove client from list
+          allClients = allClients.filter(c => c.id !== clientId);
+          renderClients();
+          alert('Client and all associated cases deleted successfully!');
+        }
+      }
+    }
+
+    // Initialize on page load
+    window.addEventListener('load', initializeClientsPage);
+  </script>
+
+</body>
+</html>

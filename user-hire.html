@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hire Lawyer | CaseIQ</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .hire-page {
+      padding: 20px;
+    }
+
+    .hire-card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      border: 1px solid rgba(212,175,55,0.2);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+
+    .hire-card header {
+      background: linear-gradient(135deg,#d4af37,#caa32b);
+      color: #fff;
+      padding: 18px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .hire-content {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .info-box, .payment-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid rgba(212,175,55,0.15);
+    }
+
+    .info-box h3, .payment-box h3 {
+      margin-top: 0;
+      color: #0a2342;
+    }
+
+    .field-row {
+      margin-bottom: 12px;
+    }
+
+    .field-row label {
+      display: block;
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 4px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .field-row p, .field-row input {
+      margin: 0;
+      color: #0a2342;
+    }
+
+    .field-row input,
+    .field-row select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 2px solid rgba(212,175,55,0.3);
+      outline: none;
+      font-size: 14px;
+      background: rgba(255,255,255,0.9);
+      color: #0a2342;
+    }
+
+    .field-row input:focus,
+    .field-row select:focus {
+      border-color: #d4af37;
+    }
+
+    .pay-summary {
+      background: rgba(212,175,55,0.1);
+      border-left: 4px solid #d4af37;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    .pay-summary p {
+      margin: 6px 0;
+      font-weight: 600;
+    }
+
+    .pay-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #d4af37, #caa32b);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .pay-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212,175,55,0.4);
+    }
+
+    .confirmation {
+      margin-top: 20px;
+      background: rgba(34,197,94,0.1);
+      border-left: 4px solid #15803d;
+      padding: 12px;
+      border-radius: 8px;
+      color: #15803d;
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      .hire-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <script>
+    const user = localStorage.getItem("caseiq_user");
+    if (!user) {
+      alert("Please log in first!");
+      window.location.href = "../login/user-login.html";
+    }
+  </script>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo-area">
+       
+        <h3>CaseIQ</h3>
+      </div>
+      <nav>
+        <a href="user-dashboard.html">🏠 Dashboard</a>
+        <a href="my-cases.html">📁 My Cases</a>
+        <a href="#">💬 Messages</a>
+        <a href="find-lawyer.html">👨‍⚖️ Find Lawyers</a>
+        <a href="case-tracking-user-view.html">📊 Case Tracking</a>
+        <a href="ai-prediction.html">🤖 AI Prediction</a>
+        <a href="#">⚙️ Settings</a>
+      </nav>
+      <button class="logout-btn" onclick="window.location.href='../login/user-login.html'">🚪 Logout</button>
+    </aside>
+
+    <main class="main">
+      <div class="hire-page">
+        <div class="hire-card">
+          <header>Hire Lawyer (Request First)</header>
+          <div class="hire-content">
+            <div class="info-box">
+              <h3>Selected Lawyer</h3>
+              <div class="field-row">
+                <label>Lawyer Name</label>
+                <p id="lawyerName">Loading...</p>
+              </div>
+              <div class="field-row">
+                <label>Fixed Service Charge</label>
+                <p id="lawyerFee">-</p>
+              </div>
+              <div class="field-row">
+                <label>Total Amount</label>
+                <p id="totalAmount" style="font-size: 18px; font-weight: 700;">-</p>
+              </div>
+            </div>
+
+            <div class="payment-box">
+              <h3>Payment After Lawyer Acceptance</h3>
+              <p>Payment will be collected only after the lawyer accepts your hire request. The amount will be fixed at ₹99.</p>
+
+              <div class="pay-summary" id="paySummary">
+                <p>Amount to be charged after acceptance: <strong id="amountCharge">₹99</strong></p>
+              </div>
+
+              <button class="pay-btn" id="payBtn">Send Hire Request</button>
+              <div class="confirmation" id="confirmation">Request sent. Waiting for lawyer acceptance.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+
+   const lawyer = JSON.parse(localStorage.getItem("selectedLawyer"));
+
+if (!lawyer) {
+  alert("No lawyer selected!");
+  window.location.href = "find-lawyer.html";
+}
+
+    function getParam(name) {
+      return new URLSearchParams(window.location.search).get(name);
+    }
+
+    const lawyerNameEl = document.getElementById('lawyerName');
+    const lawyerFeeEl = document.getElementById('lawyerFee');
+  
+    const totalAmountEl = document.getElementById('totalAmount');
+    const amountChargeEl = document.getElementById('amountCharge');
+    const confirmationEl = document.getElementById('confirmation');
+
+    if (!lawyer || !lawyer.id) {
+  alert("Please select lawyer first");
+  window.location.href = "find-lawyer.html";
+}
+
+if (!lawyer) {
+  alert("Please select lawyer first");
+  window.location.href = "find-lawyer.html";
+}
+
+const lawyerId = lawyer.id;
+const lawyerName = lawyer.name;
+
+    const feeRupees = 99;
+
+    if (!lawyerId || !lawyerName) {
+      alert('No lawyer selected. Please select a lawyer first.');
+      window.location.href = 'find-lawyer.html';
+    }
+
+    const serviceFee = 0;
+    const totalAmount = feeRupees;
+
+    lawyerNameEl.textContent = lawyerName;
+    lawyerIdEl.textContent = lawyerId;
+    lawyerFeeEl.textContent = `₹${feeRupees}`;
+ 
+    totalAmountEl.textContent = `₹${totalAmount}`;
+    amountChargeEl.textContent = `₹${totalAmount}`;
+
+
+    document.getElementById('payBtn').addEventListener('click', async function() {
+
+  const user = JSON.parse(localStorage.getItem("caseiq_user"));
+
+  if (!user) {
+    alert("User not found");
+    return;
+  }
+
+  const res = await fetch("http://localhost:8080/cases/hire", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      userId: user.id,
+      lawyerId: Number(lawyerId),
+      caseName: "Legal Case",
+      clientName: user.name,
+      status: "PENDING",
+      title: "General Case",
+      description: "Case created after hiring lawyer"
+    })
+  });
+
+  const data = await res.json();
+  console.log("Saved case:", data);
+
+  document.getElementById('confirmation').style.display = 'block';
+
+  setTimeout(() => {
+    window.location.href = "my-cases.html";
+  }, 1500);
+
+});
+  </script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Tracking Updates | CaseIQ</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .case-tracking-page {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 25px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .page-header h1 {
+      color: #0a2342;
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .access-badge {
+      background: rgba(59, 130, 246, 0.2);
+      color: #1e40af;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .access-info {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 25px;
+      color: #374151;
+      font-size: 13px;
+    }
+
+    .access-info strong {
+      color: #0a2342;
+    }
+
+    .cases-grid {
+  display: grid;
+  grid-template-columns: 1fr;   /* ek hi column */
+  gap: 20px;
+}
+
+    .case-card {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 25px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .case-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.2);
+      border-color: #d4af37;
+    }
+
+    .case-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .case-card-header h2 {
+      border-bottom: 1px solid #ddd;
+      color: #0a2342;
+      font-size: 18px;
+      margin: 0;
+      flex: 1;
+    }
+
+    .case-status-badge {
+      background: rgba(34, 197, 94, 0.2);
+      color: #15803d;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .case-info {
+      margin-bottom: 20px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .info-label {
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .info-value {
+      color: #0a2342;
+      font-weight: 600;
+    }
+
+    .case-progress-section {
+      margin: 25px 0;
+      border-left: 3px solid #d4af37;
+      padding-left: 15px;
+    }
+
+    .progress-section-title {
+      color: #0a2342;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    
+    .progress-item {
+      margin-bottom: 18px;
+    }
+
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .progress-label {
+      color: #374151;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .progress-percentage {
+      background: rgba(212, 175, 55, 0.2);
+      color: #0a2342;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(212, 175, 55, 0.15);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #d4af37, #caa32b);
+      transition: width 0.3s ease;
+    }
+
+    .update-note {
+      background: rgba(212, 175, 55, 0.08);
+      border-left: 4px solid #d4af37;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #374151;
+    }
+
+    .update-note strong {
+      color: #0a2342;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .read-only-badge {
+      display: inline-block;
+      background: rgba(59, 130, 246, 0.1);
+      color: #1e40af;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      color: #0a2342;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+    }
+
+    .notification {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #15803d;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .hearing-section {
+      margin: 20px 0;
+      border-left: 3px solid #d4af37;
+      padding-left: 15px;
+      background: rgba(212, 175, 55, 0.08);
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .hearing-section-title {
+      color: #0a2342;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hearing-item {
+      background: rgba(255, 255, 255, 0.6);
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .hearing-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .hearing-label {
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .hearing-value {
+      color: #0a2342;
+      font-weight: 600;
+    }
+
+    .hearing-status-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .hearing-status-upcoming {
+      background: rgba(59, 130, 246, 0.2);
+      color: #1e40af;
+    }
+
+    .hearing-status-completed {
+      background: rgba(107, 114, 128, 0.2);
+      color: #374151;
+    }
+
+    .hearing-status-postponed {
+      background: rgba(251, 146, 60, 0.2);
+      color: #92400e;
+    }
+
+    .no-hearings {
+      color: #6b7280;
+      font-size: 13px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <h3>CaseIQ</h3>
+      </div>
+      <nav>
+        <a href="user-dashboard.html">🏠 Dashboard</a>
+        <a href="my-cases.html">📁 My Cases</a>
+        <a href="find-lawyer.html">👨‍⚖️ Find Lawyers</a>
+        <a href="case-tracking-user-view.html" class="active">📊 Case Updates</a>
+        <a href="ai-prediction.html">🤖 AI Prediction</a>
+        <a href="#">⚙️ Settings</a>
+      </nav>
+      <button class="logout-btn" onclick="window.location.href='../login/user-login.html'">🚪 Logout</button>
+    </aside>
+
+    <main class="main case-tracking-page">
+      <header class="topbar">
+        <h2>Your Case Updates 📊</h2>
+        <a href="user-dashboard.html" class="back-btn">← Back to Dashboard</a>
+      </header>
+
+      <div class="page-header">
+        <h1>📋 Case Tracking Updates</h1>
+        <span class="access-badge">👁️ View Only</span>
+      </div>
+
+      <div class="cases-grid" id="userCasesContainer"></div>
+
+      </div>
+    </main>
+  </div>
+
+<script>
+const user = JSON.parse(localStorage.getItem("caseiq_user"));
+let caseId = null;
+
+function formatDate(dateStr) {
+  const date = new Date(dateStr);
+  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+// Format time for display
+function formatTime(timeStr) {
+  const [hours, minutes] = timeStr.split(':');
+  const hour = parseInt(hours);
+  const ampm = hour >= 12 ? 'PM' : 'AM';
+  const displayHour = hour % 12 || 12;
+  return `${displayHour}:${minutes} ${ampm}`;
+}
+async function loadUserCase() {
+
+  try {
+
+    if (!user || !user.id) {
+      alert("Please login first");
+      return;
+    }
+
+    // user ke saare cases lao
+    const userRes = await fetch(`http://localhost:8080/cases/user/${user.id}`);
+    const userCases = await userRes.json();
+
+    if (!userCases || userCases.length === 0) {
+      document.getElementById("userCasesContainer").innerHTML =
+      "<h3>No case found</h3>";
+      return;
+    }
+    
+    const selectedCase = userCases.find(c => c.status === "ACTIVE") || userCases[0];
+
+if (!selectedCase) {
+  document.getElementById("userCasesContainer").innerHTML =
+    "<h3>No case found</h3>";
+  return;
+}
+
+caseId = selectedCase.id;
+
+    // full case details
+    const caseRes = await fetch(`http://localhost:8080/cases/${caseId}`);
+    const c = await caseRes.json();
+
+    // updates
+    const updateRes = await fetch(`http://localhost:8080/cases/case-updates/${caseId}`);
+    const updates = await updateRes.json();
+
+    showCase(c, updates);
+
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+function showCase(c, updates) {
+
+  console.log("CASE ID:", c.id);
+
+  let container = document.getElementById("userCasesContainer");
+
+ container.innerHTML = `
+   <div class="case-card">
+      <h2>${c.caseName}</h2>
+
+      <div class="info-row">
+         <span class="info-label">Case ID:</span>
+         <span class="info-value">${c.id}</span>
+      </div>
+
+      <div class="info-row">
+         <span class="info-label">Client:</span>
+         <span class="info-value">${c.clientName}</span>
+      </div>
+
+      <div class="info-row">
+         <span class="info-label">Status:</span>
+         <span class="info-value">${c.status}</span>
+      </div>
+
+      <div id="updatesBox"></div>
+    </div>
+  `;
+
+  let box = document.getElementById("updatesBox");
+
+  if (!updates || updates.length === 0) {
+    box.innerHTML = "No updates yet";
+    return;
+  }
+
+updates.forEach(u => {
+
+  let progressClass = "progress-low";
+
+  if (u.progress >= 70) {
+    progressClass = "progress-high";
+  } else if (u.progress >= 40) {
+    progressClass = "progress-mid";
+  }
+
+  box.innerHTML += `
+    <div class="update-note">
+
+      <strong>📝 ${u.note}</strong>
+
+      <div class="progress-item">
+        <div class="progress-label-row">
+          <span>Progress</span>
+          <span>${u.progress || 0}%</span>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill ${progressClass}" 
+               style="width: ${u.progress || 0}%">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  `;
+});
+}
+loadUserCase();
+setInterval(loadUserCase, 5000);
+</script>
+
+</body>
+</html>

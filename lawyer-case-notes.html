@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Notes | CaseIQ</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .notes-page {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 25px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .page-header h1 {
+      color: #0a2342;
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .access-badge {
+      background: rgba(34, 197, 94, 0.2);
+      color: #15803d;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .cases-list-container {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 25px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .cases-list-container h3 {
+      color: #0a2342;
+      margin-top: 0;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .case-item {
+      background: rgba(212, 175, 55, 0.1);
+      border-left: 4px solid #d4af37;
+      padding: 15px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .case-item:hover {
+      background: rgba(212, 175, 55, 0.15);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+    }
+
+    .case-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .case-item-title {
+      color: #0a2342;
+      font-weight: 600;
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .case-item-client {
+      color: #6b7280;
+      font-size: 12px;
+      margin: 4px 0;
+    }
+
+    .notes-container {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 25px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      display: none;
+    }
+
+    .notes-container.active {
+      display: block;
+    }
+
+    .notes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .notes-header h2 {
+      color: #0a2342;
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .close-notes-btn {
+      padding: 8px 16px;
+      background: rgba(107, 114, 128, 0.2);
+      color: #374151;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .close-notes-btn:hover {
+      background: rgba(107, 114, 128, 0.3);
+    }
+
+    .case-info {
+      background: rgba(212, 175, 55, 0.1);
+      border-left: 4px solid #d4af37;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .case-info-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+      font-size: 13px;
+    }
+
+    .case-info-label {
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .case-info-value {
+      color: #0a2342;
+      font-weight: 600;
+    }
+
+    .notes-section {
+      margin-bottom: 20px;
+    }
+
+    .notes-section h4 {
+      color: #0a2342;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0 0 12px 0;
+      text-transform: uppercase;
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 200px;
+      padding: 12px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.7);
+      color: #0a2342;
+      font-family: "Poppins", sans-serif;
+      font-size: 13px;
+      outline: none;
+      resize: vertical;
+      transition: all 0.3s ease;
+    }
+
+    .notes-textarea:focus {
+      border-color: #d4af37;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+    }
+
+    .save-notes-btn {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #d4af37, #caa32b);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 12px;
+    }
+
+    .save-notes-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 8px;
+      color: #0a2342;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
+      background: rgba(212, 175, 55, 0.2);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #6b7280;
+    }
+
+    .empty-state p {
+      font-size: 16px;
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .case-item-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .notes-textarea {
+        min-height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <h3>CaseIQ</h3>
+      </div>
+      <nav>
+        <a href="lawyer-dashboard.html">🏠 Dashboard</a>
+        <a href="manage-client.html">📂 My Clients</a>
+        <a href="lawyer-hearings.html">📅 Hearings</a>
+        <a href="case-tracking.html">📜 Case Tracker</a>
+        <a href="lawyer-case-notes.html" class="active">📝 Case Notes</a>
+        <a href="lawyer-profile-update.html">⚙️ Profile</a>
+      </nav>
+      <button class="logout-btn" onclick="window.location.href='../login/lawyer-login.html'">🚪 Logout</button>
+    </aside>
+
+    <main class="main notes-page">
+      <header class="topbar">
+        <h2>📝Case Notes </h2>
+        <a href="lawyer-dashboard.html" class="back-btn">← Back to Dashboard</a>
+      </header>
+
+      <div class="page-header">
+        <h1>📝 Case Notes</h1>
+        <span class="access-badge">🔐 Lawyer Only</span>
+      </div>
+
+      <!-- Cases List -->
+      <div class="cases-list-container" id="casesListContainer">
+        <h3>💼 Your Cases</h3>
+        <div id="casesList"></div>
+      </div>
+
+      <!-- Notes Editor -->
+      <div class="notes-container" id="notesContainer">
+        <div class="notes-header">
+          <div>
+            <h2 id="notesTitle">📝 Case Notes</h2>
+          </div>
+          <button class="close-notes-btn" onclick="closeNotes()">Close ✕</button>
+        </div>
+
+        <div class="case-info" id="caseInfo"></div>
+
+        <div class="notes-section">
+          <h4>📝 Personal Notes</h4>
+          <textarea class="notes-textarea" id="notesTextarea" placeholder="Write your personal notes about this case here..."></textarea>
+          <button class="save-notes-btn" onclick="saveNotes()">💾 Save Notes</button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <p>No cases assigned yet. Your cases will appear here.</p>
+      </div>
+    </main>
+  </div>
+
+<script>
+
+let selectedCaseId = null;
+let casesNotes = {};
+let cases = [];
+
+const lawyerData = localStorage.getItem("caseiq_lawyer");
+
+if (!lawyerData) {
+   alert("Please login first");
+   window.location.href = "../login/lawyer-login.html";
+}
+
+const lawyer = JSON.parse(lawyerData);
+const lawyerId = lawyer.id;
+
+console.log("Lawyer:", lawyer);
+console.log("Lawyer ID:", lawyerId);
+
+
+async function loadCases() {
+  try {
+    const res = await fetch(
+      `http://localhost:8080/cases/lawyer/${lawyerId}`
+    );
+
+    const data = await res.json();
+
+    console.log("API DATA:", data);
+
+    // 🔥 TEMP remove filter
+    cases = data;
+
+    console.log("CASES:", cases);
+
+    renderCasesList();
+
+  } catch (error) {
+    console.log(error);
+    alert("Failed to load cases");
+  }
+}
+
+function renderCasesList() {
+
+  const casesList = document.getElementById("casesList");
+  casesList.innerHTML = "";
+
+  cases.forEach(caseItem => {
+
+    const hasNotes = casesNotes[caseItem.id] ? " ✓" : "";
+
+    const div = document.createElement("div");
+    div.className = "case-item";
+    div.onclick = () => openCaseNotes(caseItem.id);
+
+    div.innerHTML = `
+<div class="case-item-header">
+   <div>
+      <h4 class="case-item-title">${caseItem.clientName}${hasNotes}</h4>
+      <p class="case-item-client">📁 ${caseItem.caseName}</p>
+      <p class="case-item-client">Status: ${caseItem.status}</p>
+   </div>
+</div>
+`;
+
+    casesList.appendChild(div);
+  });
+}
+
+async function openCaseNotes(caseId) {
+
+  selectedCaseId = caseId;
+
+  const caseItem = cases.find(c => c.id === caseId);
+
+  document.getElementById("casesListContainer").style.display = "none";
+  document.getElementById("notesContainer").classList.add("active");
+
+  document.getElementById("notesTitle").textContent = caseItem.caseName;
+
+  document.getElementById("caseInfo").innerHTML = `
+    <div class="case-info-row">
+      <span class="case-info-label">Client Name:</span>
+      <span class="case-info-value">${caseItem.clientName}</span>
+    </div>
+
+    <div class="case-info-row">
+      <span class="case-info-label">Status:</span>
+      <span class="case-info-value">${caseItem.status}</span>
+    </div>
+  `;
+
+  try {
+    const res = await fetch(
+      `http://localhost:8080/case-notes/${caseId}/${lawyer.id}`
+    );
+
+    const data = await res.json();   // 🔥 IMPORTANT
+
+    console.log("OPEN CASE:", caseItem);
+    console.log("NOTES:", data);
+
+    document.getElementById("notesTextarea").value =
+      data && data.notes ? data.notes : "";
+
+  } catch (err) {
+    console.log("ERROR:", err);
+    document.getElementById("notesTextarea").value = "";
+  }
+}
+async function saveNotes(){
+
+ const notes = document.getElementById("notesTextarea").value;
+
+ await fetch("http://localhost:8080/case-notes/save",{
+   method:"POST",
+   headers:{
+     "Content-Type":"application/json"
+   },
+   body: JSON.stringify({
+      caseId:selectedCaseId,
+      lawyerId:lawyer.id,
+      notes:notes
+   })
+ });
+
+ alert("Saved Successfully");
+
+ // 🔥 reload notes
+ openCaseNotes(selectedCaseId);
+ 
+}
+window.onload = loadCases;
+</script>
+</body>
+</html>

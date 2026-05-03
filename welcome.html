@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to CaseIQ | Legal Intelligence Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 25%, #4a4a4a 50%, #6b6b6b 75%, #8b8b8b 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(212, 175, 55, 0.08), transparent 50%),
+                  radial-gradient(circle at 70% 50%, rgba(255, 255, 255, 0.03), transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Header */
+    .header {
+      padding: 30px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-section img {
+      width: 50px;
+      height: 50px;
+      filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.3));
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .logo-tagline {
+      font-size: 11px;
+      color: #d4af37;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: -4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-link {
+      color: #d0d0d0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+
+    .nav-link:hover {
+      color: #d4af37;
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .welcome-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      max-width: 1200px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .welcome-text {
+      color: #ffffff;
+    }
+
+    .welcome-text h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .welcome-text .highlight {
+      color: #d4af37;
+    }
+
+    .welcome-text p {
+      font-size: 16px;
+      color: #d0d0d0;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin: 30px 0;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(212, 175, 55, 0.08);
+      border-radius: 8px;
+      border-left: 3px solid #d4af37;
+    }
+
+    .feature-item .icon {
+      font-size: 20px;
+      min-width: 24px;
+    }
+
+    .feature-item-text {
+      font-size: 14px;
+      color: #d0d0d0;
+    }
+
+    .feature-item-text strong {
+      color: #ffffff;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Role Selection Cards */
+    .role-selection {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .role-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 16px;
+      padding: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .role-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .role-card:hover::before {
+      left: 100%;
+    }
+
+    .role-card:hover {
+      transform: translateY(-8px);
+      border-color: #d4af37;
+      box-shadow: 0 12px 40px rgba(212, 175, 55, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .role-card-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .role-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .role-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .role-card p {
+      font-size: 13px;
+      color: #d0d0d0;
+      margin-bottom: 20px;
+    }
+
+    .role-btn {
+      display: inline-block;
+      padding: 12px 32px;
+      background: linear-gradient(135deg, #d4af37, #caa32b);
+      color: #1a1a1a;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      width: 100%;
+    }
+
+    .role-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Footer */
+    .footer {
+      padding: 30px 40px;
+      text-align: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      backdrop-filter: blur(10px);
+    }
+
+    .footer p {
+      font-size: 13px;
+      color: #999;
+      margin: 0;
+    }
+
+    .footer a {
+      color: #d4af37;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .welcome-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .welcome-text h1 {
+        font-size: 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .welcome-text h1 {
+        font-size: 28px;
+      }
+
+      .main-content {
+        padding: 30px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-section">
+        <img src="images/caseiq-logo.svg" alt="CaseIQ Logo" />
+        <div>
+          <div class="logo-text">CaseIQ</div>
+          <div class="logo-tagline">Legal Intelligence</div>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#" class="nav-link">Features</a>
+        <a href="#" class="nav-link">About</a>
+        <a href="#" class="nav-link">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="welcome-wrapper">
+        <!-- Welcome Text Section -->
+        <div class="welcome-text">
+          <h1>Welcome to <span class="highlight">CaseIQ</span></h1>
+          <p>Your intelligent legal case management platform. Streamline case workflows, enhance collaboration between lawyers and clients, and leverage AI-powered insights for better case outcomes.</p>
+
+          <div class="features-list">
+            <div class="feature-item">
+              <div class="icon">🔒</div>
+              <div class="feature-item-text">
+                <strong>Secure & Confidential</strong>
+                <span>Bank-level encryption for all case data</span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="icon">🤖</div>
+              <div class="feature-item-text">
+                <strong>AI-Powered Insights</strong>
+                <span>Predictive case analysis and win probability</span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="icon">📊</div>
+              <div class="feature-item-text">
+                <strong>Real-time Updates</strong>
+                <span>Track case progress with live notifications</span>
+              </div>
+            </div>
+            <div class="feature-item">
+              <div class="icon">👥</div>
+              <div class="feature-item-text">
+                <strong>Seamless Collaboration</strong>
+                <span>Connect lawyers and clients effortlessly</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Role Selection Section -->
+        <div class="role-selection">
+          <div class="role-card">
+            <div class="role-card-content">
+              <div class="role-icon">⚖️</div>
+              <h3>For Lawyers</h3>
+              <p>Manage your cases, track client matters, and access AI-powered case insights. Login or register as a legal professional.</p>
+              <a href="login/lawyer-login.html" class="role-btn">Lawyer Login</a>
+            </div>
+          </div>
+
+          <div class="role-card">
+            <div class="role-card-content">
+              <div class="role-icon">👤</div>
+              <h3>For Clients</h3>
+              <p>Track your cases, stay updated with your lawyer, and view AI predictions about your legal matters. Login or register as a client.</p>
+              <a href="login/user-login.html" class="role-btn">Client Login</a>
+            </div>
+          </div>
+          <div class="role-card">
+            <div class="role-card-content">
+              <div class="role-icon">🛡️</div>
+              <h3>For Admin</h3>
+              <p>Approve registered lawyers and assign verified badges that show on public lawyer listings.</p>
+              <a href="login/admin-login.html" class="role-btn">Admin Login</a>
+            </div>
+          </div>
+
+          <div style="text-align: center; margin-top: 20px;">
+            <p style="color: #999; font-size: 13px; margin-bottom: 10px;">Don't have an account?</p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+              <a href="register/lawyer-register.html" style="color: #d4af37; text-decoration: none; font-size: 13px; font-weight: 600;">Register as Lawyer</a>
+              <span style="color: #666;">•</span>
+              <a href="register/user-register.html" style="color: #d4af37; text-decoration: none; font-size: 13px; font-weight: 600;">Register as Client</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2026 CaseIQ. All rights reserved. | <a href="#">Privacy Policy</a> • <a href="#">Terms of Service</a></p>
+    </footer>
+  </div>
+</body>
+</html>

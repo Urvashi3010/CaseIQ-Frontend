@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Approve Lawyers | CaseIQ</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .admin-approval-title {
+      margin-bottom: 20px;
+      color: #0a2342;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .lawyer-approval-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .lawyer-card {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      padding: 22px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .lawyer-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .lawyer-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .lawyer-name {
+      font-size: 18px;
+      margin: 0;
+      color: #0a2342;
+      font-weight: 700;
+    }
+
+    .lawyer-title {
+      margin: 4px 0 0;
+      color: #4b5563;
+      font-size: 13px;
+    }
+
+    .approved-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #166534;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(34, 197, 94, 0.28);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      background: rgba(59, 130, 246, 0.14);
+      color: #1e40af;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(59, 130, 246, 0.24);
+    }
+
+    .approve-btn,
+    .details-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .approve-btn {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: white;
+      margin-top: 12px;
+    }
+
+    .approve-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(34, 197, 94, 0.2);
+    }
+
+    .details-btn {
+      background: rgba(59, 130, 246, 0.12);
+      color: #1e40af;
+      border: 1px solid rgba(59, 130, 246, 0.24);
+      margin-top: 8px;
+    }
+
+    .details-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(59, 130, 246, 0.16);
+    }
+
+    .lawyer-details {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+      color: #334155;
+      font-size: 13px;
+    }
+
+    .lawyer-detail-label {
+      color: #6b7280;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .lawyer-detail-value {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .lawyer-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <h3>CaseIQ</h3>
+      </div>
+      <nav>
+        <a href="admin-lawyer-approval.html" class="active">⚖️ Approve Lawyers</a>
+        
+      </nav>
+      <button class="logout-btn" onclick="window.location.href='../welcome.html'">🚪 Logout</button>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h2>Admin: Lawyer Approval</h2>
+      </header>
+
+      <section class="admin-controls">
+        <div class="control-item">
+          <h4>Lawyer approval dashboard</h4>
+          <p>Approve new lawyers and assign verified badges to their public profiles.</p>
+        </div>
+        <div class="action-buttons">
+          <button class="action-btn" onclick="loadLawyers()">Refresh List</button>
+        </div>
+      </section>
+
+      <h3 class="admin-approval-title">Lawyers Waiting for Approval</h3>
+      <div class="lawyer-approval-grid" id="lawyerApprovalGrid"></div>
+    </main>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:8080/api/lawyer';
+    const STORAGE_KEY = 'approvedLawyerIds';
+
+    function getApprovedLawyerIds() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+
+    function saveApprovedLawyerIds(ids) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+    }
+
+    function getLawyerId(lawyer) {
+      return Number(lawyer.id || lawyer._id);
+    }
+
+    function isLawyerApproved(lawyer) {
+      const ids = getApprovedLawyerIds();
+      const lawyerId = getLawyerId(lawyer);
+      const hasLocalApproval = ids.includes(lawyerId);
+      const hasRemoteApproval = lawyer.approved === true || (lawyer.status && lawyer.status.toString().toLowerCase().includes('approved'));
+      return hasLocalApproval || hasRemoteApproval;
+    }
+
+    async function loadLawyers() {
+      const container = document.getElementById('lawyerApprovalGrid');
+      container.innerHTML = '<p>Loading lawyers...</p>';
+
+      try {
+        const response = await fetch(`${API_BASE}/all`);
+        const lawyers = await response.json();
+
+        if (!Array.isArray(lawyers) || lawyers.length === 0) {
+          container.innerHTML = '<p style="color: #475569;">No lawyers found.</p>';
+          return;
+        }
+
+        renderLawyers(lawyers);
+      } catch (error) {
+        console.error('Error loading lawyers:', error);
+        container.innerHTML = '<p style="color: #d97706;">Could not load lawyers. Check API connection.</p>';
+      }
+    }
+
+    function renderLawyers(lawyers) {
+      const container = document.getElementById('lawyerApprovalGrid');
+      const approvedIds = getApprovedLawyerIds();
+      container.innerHTML = '';
+
+      lawyers.forEach(lawyer => {
+        const approved = isLawyerApproved(lawyer);
+        const lawyerId = getLawyerId(lawyer);
+
+        const card = document.createElement('div');
+        card.className = 'lawyer-card';
+        card.innerHTML = `
+          <div class="lawyer-card-header">
+            <div>
+              <p class="lawyer-name">${lawyer.name || 'Unknown Lawyer'}</p>
+              <p class="lawyer-title">${lawyer.title || lawyer.specialization || 'Lawyer'}</p>
+            </div>
+            <div>
+              <span class="status-pill">ID ${lawyerId}</span>
+            </div>
+          </div>
+          <div class="lawyer-details">
+            <div>
+              <span class="lawyer-detail-label">Email</span>
+              <span class="lawyer-detail-value">${lawyer.email || 'Not provided'}</span>
+            </div>
+            <div>
+              <span class="lawyer-detail-label">City</span>
+              <span class="lawyer-detail-value">${lawyer.city || lawyer.location || 'Not set'}</span>
+            </div>
+            <div>
+              <span class="lawyer-detail-label">Experience</span>
+              <span class="lawyer-detail-value">${lawyer.experience || 'N/A'} years</span>
+            </div>
+            <div>
+              <span class="lawyer-detail-label">Specialization</span>
+              <span class="lawyer-detail-value">${lawyer.specialization || 'General Practice'}</span>
+            </div>
+            <div>
+              <span class="lawyer-detail-label">Bar Licence No.</span>
+              <span class="lawyer-detail-value">${lawyer.licenseNumber || lawyer.barLicenseNumber || 'Not provided'}</span>
+            </div>
+            <div>
+              <span class="lawyer-detail-label">Licence State</span>
+              <span class="lawyer-detail-value">${lawyer.licenseState || lawyer.barLicenseState || 'Not provided'}</span>
+            </div>
+            <div>
+              <span class="lawyer-detail-label">Profile status</span>
+              <span class="lawyer-detail-value">${approved ? 'Approved' : 'Pending approval'}</span>
+            </div>
+          </div>
+          ${approved ? '<span class="approved-badge">✔️ Verified</span>' : ''}
+          <button class="approve-btn" ${approved ? 'disabled style="opacity:0.65;cursor:default;"' : ''} onclick="approveLawyer(${lawyerId})">
+            ${approved ? 'Already Approved' : 'Approve Lawyer'}
+          </button>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function showDetails(lawyerId) {
+      const cards = document.querySelectorAll('.lawyer-card');
+      const lawyerCard = Array.from(cards).find(card => card.innerHTML.includes(`ID ${lawyerId}`));
+      if (lawyerCard) {
+        lawyerCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    async function approveLawyer(lawyerId) {
+      try {
+        await fetch(`${API_BASE}/${lawyerId}/approve`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ approved: true })
+        });
+      } catch (error) {
+        console.warn('Approval endpoint unavailable, saving locally.', error);
+      }
+
+      const ids = getApprovedLawyerIds();
+      if (!ids.includes(lawyerId)) {
+        ids.push(lawyerId);
+        saveApprovedLawyerIds(ids);
+      }
+
+      loadLawyers();
+      alert('Lawyer approved successfully. Badge will show on public profiles.');
+    }
+
+    window.addEventListener('DOMContentLoaded', loadLawyers);
+  </script>
+</body>
+</html>

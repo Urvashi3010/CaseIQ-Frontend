@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Update Profile | CaseIQ</title>
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .profile-page {
+      padding: 20px;
+    }
+
+    .profile-card {
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      border: 1px solid rgba(212,175,55,0.2);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+
+    .profile-card header {
+      background: linear-gradient(135deg,#d4af37,#caa32b);
+      color: #fff;
+      padding: 18px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .profile-content {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 30px;
+    }
+
+    .photo-section {
+      text-align: center;
+    }
+
+    .photo-upload {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .photo-preview {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid rgba(212,175,55,0.3);
+      background: rgba(255,255,255,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: #d4af37;
+      margin: 0 auto 15px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .photo-preview:hover {
+      border-color: #d4af37;
+      transform: scale(1.05);
+    }
+
+    .photo-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-upload input[type="file"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .photo-upload-btn {
+      padding: 8px 16px;
+      background: rgba(212,175,55,0.2);
+      color: #0a2342;
+      border: 1px solid #d4af37;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .photo-upload-btn:hover {
+      background: rgba(212,175,55,0.3);
+    }
+
+    .form-section {
+      margin-bottom: 25px;
+    }
+
+    .section-title {
+      color: #0a2342;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #6b7280;
+      font-weight: 600;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid rgba(212,175,55,0.3);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.8);
+      font-size: 13px;
+      color: #0a2342;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #d4af37;
+      background: rgba(255,255,255,0.9);
+      box-shadow: 0 0 8px rgba(212,175,55,0.2);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #d4af37, #caa32b);
+      color: #0a2342;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(212,175,55,0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(107,114,128,0.2);
+      color: #374151;
+      border: 1px solid rgba(212,175,55,0.3);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(107,114,128,0.3);
+    }
+
+    .success-message {
+      background: rgba(34,197,94,0.1);
+      border-left: 4px solid #15803d;
+      padding: 12px;
+      border-radius: 6px;
+      color: #15803d;
+      margin-top: 20px;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .profile-content {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-section {
+        order: -1;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("caseiq_lawyer"));
+
+if (!user) {
+  alert("Please login as lawyer first!");
+  window.location.href = "../login/lawyer-login.html";
+}
+  </script>
+
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="logo-area">
+        <h3>CaseIQ</h3>
+      </div>
+      <nav>
+        <a href="lawyer-dashboard.html">🏠 Dashboard</a>
+        <a href="manage-client.html">📋 Manage Clients</a>
+        <a href="manage-cases.html">📋 Manage Cases</a>
+        <a href="hearing.html">📅 Hearings</a>
+        <a href="case-tracking.html">📜 Case Tracker</a>
+        <a href="lawyer-profile-update.html" class="active">⚙️ Profile</a>
+      </nav>
+      <button class="logout-btn" onclick="window.location.href='../login/lawyer-login.html'">🚪 Logout</button>
+    </aside>
+
+    <main class="main">
+      <div class="profile-page">
+        <div class="profile-card">
+          <header>⚙️ Update Your Profile</header>
+          <div class="profile-content">
+            <div class="photo-section">
+              <div class="photo-upload">
+                <div class="photo-preview" id="photoPreview">
+                  👤
+                </div>
+                <input type="file" id="photoInput" accept="image/*" onchange="previewPhoto()" />
+              </div>
+              <button class="photo-upload-btn" onclick="document.getElementById('photoInput').click()">
+                📷 Upload Photo
+              </button>
+              <p style="font-size: 11px; color: #6b7280; margin-top: 10px;">
+                JPG, PNG or GIF (max 5MB)
+              </p>
+            </div>
+
+            <form id="profileForm" onsubmit="updateProfile(event)">
+              <!-- Personal Information -->
+              <div class="form-section">
+                <div class="section-title">👤 Personal Information</div>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" name="firstName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" name="lastName" required />
+                  </div>
+                  <div class="form-group full">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" maxlength="10" pattern="[0-9]{10}" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" name="dob" required />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Professional Credentials -->
+              <div class="form-section">
+                <div class="section-title">⚖️ Professional Credentials</div>
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label for="licenseNumber">Bar License Number</label>
+                    <input type="text" id="licenseNumber" name="licenseNumber" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="state">License State</label>
+                    <select id="state" name="state" required>
+                      <option value="">Select State</option>
+                      <option value="AP">Andhra Pradesh</option>
+                      <option value="AR">Arunachal Pradesh</option>
+                      <option value="AS">Assam</option>
+                      <option value="BR">Bihar</option>
+                      <option value="CG">Chhattisgarh</option>
+                      <option value="GA">Goa</option>
+                      <option value="GJ">Gujarat</option>
+                      <option value="HR">Haryana</option>
+                      <option value="HP">Himachal Pradesh</option>
+                      <option value="JH">Jharkhand</option>
+                      <option value="KA">Karnataka</option>
+                      <option value="KL">Kerala</option>
+                      <option value="MP">Madhya Pradesh</option>
+                      <option value="MH">Maharashtra</option>
+                      <option value="MN">Manipur</option>
+                      <option value="ML">Meghalaya</option>
+                      <option value="MZ">Mizoram</option>
+                      <option value="NL">Nagaland</option>
+                      <option value="OR">Odisha</option>
+                      <option value="PB">Punjab</option>
+                      <option value="RJ">Rajasthan</option>
+                      <option value="SK">Sikkim</option>
+                      <option value="TN">Tamil Nadu</option>
+                      <option value="TG">Telangana</option>
+                      <option value="TR">Tripura</option>
+                      <option value="UP">Uttar Pradesh</option>
+                      <option value="UT">Uttarakhand</option>
+                      <option value="WB">West Bengal</option>
+                      <option value="DL">Delhi</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="experience">Years of Experience</label>
+                    <select id="experience" name="experience" required>
+                      <option value="">Select Years</option>
+                      <option value="1">0-2 years</option>
+                      <option value="3">2-5 years</option>
+                      <option value="7">5-10 years</option>
+                      <option value="12">10-15 years</option>
+                      <option value="15">15+ years</option>
+                    </select>
+                  </div>
+                  <div class="form-group full">
+                    <label for="specialization">Practice Area / Specialization</label>
+                    <select id="specialization" name="specialization" required>
+                      <option value="">Select Practice Area</option>
+                      <option value="family">Family Law</option>
+                      <option value="criminal">Criminal Law</option>
+                      <option value="corporate">Corporate Law</option>
+                      <option value="intellectual">Intellectual Property</option>
+                      <option value="real-estate">Real Estate</option>
+                      <option value="labor">Labor & Employment</option>
+                      <option value="immigration">Immigration</option>
+                      <option value="bankruptcy">Bankruptcy</option>
+                      <option value="personal-injury">Personal Injury</option>
+                      <option value="tax">Tax Law</option>
+                    </select>
+                  </div>
+                  <div class="form-group full">
+                    <label for="firm">Law Firm / Organization</label>
+                    <input type="text" id="firm" name="firm" placeholder="Enter your law firm name" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="action-buttons">
+                <button type="button" class="btn btn-secondary" onclick="window.location.href='lawyer-dashboard.html'">Cancel</button>
+                <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+              </div>
+
+              <div class="success-message" id="successMessage">
+                ✅ Profile updated successfully!
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let profilePhotoData = null;
+
+    // Load existing profile data
+    document.addEventListener('DOMContentLoaded', function() {
+      loadProfileData();
+    });
+
+    async function loadProfileData() {
+
+  try {
+    const res = await fetch(`http://localhost:8080/api/lawyer/${user.id}`);
+
+    const data = await res.json();
+
+    console.log("PROFILE DATA:", data); // 👈 debug
+
+    // 🔥 NAME SPLIT
+    const nameParts = data.name ? data.name.split(" ") : [];
+
+    document.getElementById('firstName').value = nameParts[0] || '';
+    document.getElementById('lastName').value = nameParts.slice(1).join(' ') || '';
+
+    document.getElementById('email').value = data.email || '';
+    document.getElementById('phone').value = data.phone || '';
+    document.getElementById('licenseNumber').value = data.licenseNumber || '';
+    document.getElementById('specialization').value = data.specialization || '';
+    document.getElementById('experience').value = data.experience || '';
+    document.getElementById('state').value = data.city || ''; // 👈 IMPORTANT (city → state)
+
+      // ✅ PHOTO SHOW FIX
+  if (data.profilePhoto) {
+    document.getElementById("photoPreview").innerHTML =
+      `<img src="${data.profilePhoto}" alt="Profile Photo" />`;
+  }
+
+  } catch (error) {
+    console.error("Error loading profile:", error);
+  }
+  
+}
+
+    function previewPhoto() {
+      const file = document.getElementById('photoInput').files[0];
+      if (file) {
+        if (file.size > 5 * 1024 * 1024) {
+          alert('File size must be less than 5MB');
+          return;
+        }
+
+        if (!file.type.startsWith('image/')) {
+          alert('Please select a valid image file');
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          profilePhotoData = e.target.result;
+          document.getElementById('photoPreview').innerHTML = `<img src="${e.target.result}" alt="Profile Photo" />`;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    async function updateProfile(event) {
+      event.preventDefault();
+
+      const profileData = {
+        firstName: document.getElementById('firstName').value.trim(),
+        lastName: document.getElementById('lastName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        dob: document.getElementById('dob').value,
+        licenseNumber: document.getElementById('licenseNumber').value.trim(),
+        state: document.getElementById('state').value,
+        experience: document.getElementById('experience').value,
+        specialization: document.getElementById('specialization').value,
+        firm: document.getElementById('firm').value.trim(),
+      };
+
+      try {
+        const res = await fetch(`http://localhost:8080/api/lawyer/${user.id}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(profileData)
+        });
+
+        const updated = await res.json();
+          if (document.getElementById("photoInput").files[0]) {
+         await uploadPhoto();
+        }
+
+        localStorage.setItem("caseiq_lawyer", JSON.stringify(updated));
+        document.getElementById('successMessage').style.display = 'block';
+        setTimeout(() => {
+          document.getElementById('successMessage').style.display = 'none';
+        }, 3000);
+      } catch (error) {
+        console.error('Unable to update profile:', error);
+        alert('Profile update failed.');
+      }
+    }
+   
+    function uploadPhoto() {
+
+  const file = document.getElementById("photoInput").files[0];
+
+  if (!file) {
+    alert("Please select a file first!");
+    return;
+  }
+
+  const user = JSON.parse(localStorage.getItem("caseiq_lawyer"));
+
+  const formData = new FormData();
+  formData.append("file", file);
+
+  return fetch("http://localhost:8080/api/lawyer/uploadPhoto/" + user.id, {
+    method: "POST",
+    body: formData
+  })
+  .then(res => {
+    if (!res.ok) {
+      throw new Error("Upload failed");
+    }
+    return res.json();
+  })
+  .then(data => {
+
+    console.log("PHOTO UPLOADED:", data);
+
+    document.getElementById("photoPreview").innerHTML =
+      `<img src="${data.profilePhoto}" alt="Profile Photo" />`;
+
+  })
+  .catch(err => {
+    console.error(err);
+    alert("Photo upload failed!");
+  });
+}
+  </script>
+
+</body>
+</html>
